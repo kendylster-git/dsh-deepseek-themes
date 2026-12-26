@@ -16,6 +16,15 @@ follows [Semantic Versioning](https://semver.org/).
 - Readable secondary-token helper copy across default, hover and selected
   surfaces; the native-restore control is an action rather than a pressed
   toggle. All small copy passes 4.5:1 contrast on those surfaces.
+- Reworked the atmospheric presets after comparing them with the official
+  pages again: DSH Classic now shows a clearly visible navy-to-graphite
+  gradient over the main canvas and sidebars, and Website Cloud White uses
+  stronger layered white-to-pale-blue cloud gradients on its canvas and
+  sidebars. Web Blue & White keeps its flat white canvas and changes only
+  the sidebar to a deeper neutral gray (#E9EEF3). Platform Fog Blue is
+  unchanged. Link/accent and muted text colors were rebalanced for the
+  brighter gradient tones; 67 contrast checks now cover the gradient stress
+  colors and the gray sidebar as well as the normal token surfaces.
 - Original 256 px icon and real DSH screenshots for the marketplace listing.
 - Zero-dependency build and verification scripts.
 

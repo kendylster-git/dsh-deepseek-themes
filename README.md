@@ -13,9 +13,9 @@ bundle; no dependencies, network requests, telemetry, or install scripts.
 
 | Theme (English / 中文) | Reference | Character |
 | --- | --- | --- |
-| **DSH Classic** / DSH 经典 | [deepseek.com/harness](https://www.deepseek.com/harness/) | Midnight navy canvas, graphite surfaces, soft blue atmosphere, near-white text, DeepSeek Blue actions. |
-| **Website Cloud White** / 官网云白 | [deepseek.com](https://www.deepseek.com/) | White-to-pale-blue cloud wash, navy ink, blue buttons and selection. |
-| **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Flat pure white, neutral gray surfaces, DeepSeek Blue primary actions. |
+| **DSH Classic** / DSH 经典 | [deepseek.com/harness](https://www.deepseek.com/harness/) | A visible deep-navy-to-graphite gradient atmosphere, graphite surfaces and bubbles, near-white text, DeepSeek Blue actions. |
+| **Website Cloud White** / 官网云白 | [deepseek.com](https://www.deepseek.com/) | Layered white-to-pale-blue cloud gradients across the canvas and sidebars, navy ink, blue buttons and selection. |
+| **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Flat pure white canvas, a deeper neutral-gray sidebar, DeepSeek Blue primary actions. |
 | **Platform Fog Blue** / 开放平台雾蓝 | [platform.deepseek.com](https://platform.deepseek.com/) | Steel-blue to charcoal fog gradient on the title bar and sidebars, white task canvas, ink-black primary buttons, bright blue accents. |
 
 Each preset changes the whole interface, including the chat transcript,
@@ -35,6 +35,10 @@ published).
 | ![DSH Classic](assets/screenshots/dsh-classic.png) | ![Website Cloud White](assets/screenshots/website-cloud-white.png) |
 | **Web Blue & White** | **Platform Fog Blue** |
 | ![Web Blue & White](assets/screenshots/web-blue-white.png) | ![Platform Fog Blue](assets/screenshots/platform-fog-blue.png) |
+
+Detail — the deeper neutral-gray sidebar in **Web Blue & White** (generic
+navigation only; workspaces and sessions omitted):
+![Web Blue & White sidebar detail](assets/screenshots/web-sidebar.png)
 
 ## Install
 

@@ -19,9 +19,9 @@ roles. The base table is checked in as `src/base-tokens.json`; presets live in
 
 | Preset | Source | What was taken |
 | --- | --- | --- |
-| `dsh-classic` | DeepSeek Harness marketing page | The dark hero's near-black blue atmosphere, the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (`#4d6bfe`, `#5686fe`, `#7aaaFF` for dark-surface accent text). |
-| `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradient (`#FDFEFF` → `#D2DFF1` / `#B7C7E5`), deep navy ink and the bright blue call to action. Converted into light semantic tokens plus a very restrained static background wash. |
-| `web-blue-white` | DeepSeek Web login and API docs | Pure white surfaces, neutral light-gray separators, original blue action pill (`#3964FE`, `#4D6BFE`), dark neutral ink. Flatter than Cloud White: no gradient wash. |
+| `dsh-classic` | DeepSeek Harness marketing page | The dark hero's deep blue atmosphere (#23466F → #1B3658 → #14283F → #0E131B, with a lighter blue glow at the upper right), the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (#4d6bfe, #5686fe, #7aaaFF for dark-surface accent text). The static navy-to-graphite gradient covers the main canvas, with a shorter echo on the sidebars. |
+| `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradients (white, #FDFEFF, #D2DFF1 and #B7C7E5, built from layered #A0C3F0/#92BBF1 radial washes), deep navy ink and the bright blue call to action. The main canvas keeps a white centre with blue cloud banks at the upper corners and a cool lower wash; both sidebars carry their own softer cloud gradients. |
+| `web-blue-white` | DeepSeek Web login and API docs | Pure white canvas, neutral light-gray separators, original blue action pill (#3964FE, #4D6BFE), dark neutral ink. Flatter than Cloud White: no main-canvas gradient. Per the requested revision, its sidebar is a deeper neutral gray #E9EEF3 (scoped to the sidebar so the white title bar and canvas stay unchanged). |
 | `platform-fog-blue` | DeepSeek Open Platform landing/login | The steel-blue-to-charcoal left mist field (`#668BB5 → #506270 → #273955 → #111315`), the bright blue banner (`#3B82F6`, `#7EACF9`) and the right-hand white surface with ink-black primary action. |
 
 The four names are labels for this plugin; they are not DeepSeek product or
@@ -29,6 +29,19 @@ theme names. Marketing sites do not specify every state of a coding chat UI,
 so the remaining roles (e.g. diff colors, warning/success states, code
 highlight colors) reuse DSH's native semantic colors and are checked against
 the chosen surfaces.
+
+The first two references are atmospheric rather than flat. Their gradients are
+static CSS `background-image` layers on the marked main/sidebar containers,
+layered over ordinary semantic token colors. DSH 0.3.0-rc.5 paints an opaque
+conversation root and sidebar root over those wrappers, so the presets make
+those two native inner roots transparent and let the region gradient show
+through; bubbles, cards, controls and text remain on the semantic tokens.
+Link and muted-text tokens were also deepened/brightened for the strongest
+gradient tone, and verification checks those flat stress colors. The tokens
+keep text, cards, bubbles and controls readable; the gradient supplies the
+character of each page. Platform Fog Blue keeps the split treatment described
+below and Web Blue & White keeps a pure white canvas with only the sidebar
+gray deepened.
 
 ## Mixed surfaces in Platform Fog Blue
 

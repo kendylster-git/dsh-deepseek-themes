@@ -90,7 +90,9 @@ entry containing four selectable presets.
 
 - `node scripts/build.mjs` rebuilds the checked-in `client.js`.
 - `node scripts/verify.mjs` passes (149 tokens × 4 themes, contrast, metadata,
-  icon, screenshot list and hygiene).
+  icon, screenshot list and hygiene). The final candidate runs 67 contrast
+  checks, including the brightest gradient tones used by DSH Classic and
+  Website Cloud White and the darker gray Web sidebar.
 - Live run on DSH 0.3.0-rc.5: selected each preset, reloaded and confirmed the
   saved preset returned; disabled and re-enabled the bundle and confirmed the
   stored non-default preset (Platform Fog Blue) came back; restored native
@@ -98,6 +100,15 @@ entry containing four selectable presets.
   native; opened the right auxiliary sidebar under Platform Fog Blue and saw
   the dark chrome scope apply; checked that the chooser wraps to two columns
   at the original 1282 px window size and returns to four columns when wider.
+- Post-review live pass on DSH 0.3.0-rc.5: the larger gradients are visibly
+  rendered on the actual main canvas and sidebars (not just declared in CSS);
+  sampled DSH Classic background tones run from deep blue `#1f3d63` near the
+  top centre down to graphite `#0e131b`; sampled Website Cloud White runs from
+  `#b0cdf3` pale-blue cloud to white. Web Blue & White still has a `#ffffff`
+  main canvas and a `#e9eef3` sidebar; its top strip stayed `#fafafa`.
+  Platform Fog Blue was checked again against its existing main-only capture.
+  The refreshed screenshots come from a real blank new session; the sidebar
+  detail crop contains only generic navigation and no personal content.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.

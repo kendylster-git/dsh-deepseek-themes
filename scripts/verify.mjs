@@ -183,5 +183,39 @@ for (const p of palettes) {
   }
 }
 
+// The two atmospheric presets are not flat: check text roles against their
+// brightest gradient tone (the least favourable point for light/dark text).
+const tokenTable = (id) => palettes.find((p) => p.id === id).tokens
+const flatContrast = (fg, bg, minimum, label) => {
+  const backdrop = over(bg, bg)
+  const ratio = contrast(over(fg, backdrop), backdrop)
+  assert.ok(ratio >= minimum, `${label}: contrast ${ratio.toFixed(2)} is below ${minimum}:1`)
+  report.push(`${label.padEnd(62)} ${ratio.toFixed(2)}:1`)
+}
+const hue = tokenTable('dsh-classic')
+for (const [role, token] of [
+  ['primary', '--dsw-alias-label-primary'],
+  ['secondary', '--dsw-alias-label-secondary'],
+  ['tertiary', '--dsw-alias-label-tertiary'],
+  ['caption', '--dsw-alias-label-caption'],
+  ['link', '--dsw-alias-link'],
+]) {
+  flatContrast(hue[token], '#23466f', 4.5, `dsh-classic on #23466f gradient / ${role}`)
+}
+const cloud = tokenTable('website-cloud-white')
+for (const [role, token] of [
+  ['primary', '--dsw-alias-label-primary'],
+  ['secondary', '--dsw-alias-label-secondary'],
+  ['tertiary', '--dsw-alias-label-tertiary'],
+  ['caption', '--dsw-alias-label-caption'],
+  ['link', '--dsw-alias-link'],
+]) {
+  flatContrast(cloud[token], '#a3ccf5', 4.5, `website-cloud-white on #a3ccf5 cloud / ${role}`)
+}
+flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-secondary'], '#e9eef3', 4.5,
+  'web-blue-white small text on #e9eef3 sidebar')
+flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-primary'], '#e9eef3', 4.5,
+  'web-blue-white primary text on #e9eef3 sidebar')
+
 process.stdout.write(`Verified ${palettes.length} themes × ${baseKeys.length} tokens, metadata, files and bundle hygiene.\n`)
 process.stdout.write(report.slice(0, 12).join('\n') + `\n… ${report.length} contrast checks passed in total.\n`)
