@@ -1,0 +1,187 @@
+// Static + palette checks that run before every npm pack and in CI.
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import vm from 'node:vm'
+
+const root = dirname(dirname(fileURLToPath(import.meta.url)))
+const read = (file) => readFileSync(join(root, file), 'utf8')
+const json = (file) => JSON.parse(read(file))
+
+const pkg = json('package.json')
+const base = json('src/base-tokens.json')
+const source = read('client.js')
+
+// --- Marketplace and protocol shape ------------------------------------------------
+assert.equal(pkg.name, 'dsh-deepseek-themes')
+assert.match(pkg.version, /^\d+\.\d+\.\d+$/)
+assert.equal(pkg.private, undefined)
+assert.equal(pkg.license, 'MIT')
+assert.ok(pkg.dsh?.bundle?.patch, 'dsh.bundle.patch is required for listing')
+assert.ok(pkg.dsh?.client?.platform === 'web', 'web client manifest is required')
+assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
+assert.match(pkg.engines.dsh, />=0\.3\.0-rc\.5 <0\.4\.0-0/)
+assert.equal(pkg.engines.node, '>=20')
+assert.equal(pkg.dependencies, undefined)
+assert.equal(pkg.peerDependencies, undefined)
+for (const forbidden of ['preinstall', 'install', 'postinstall', 'prepare']) {
+  assert.equal(pkg.scripts?.[forbidden], undefined, `${forbidden} must not run on install`)
+}
+assert.match(read('cordis.patch.yml'), /id:\s*deepseek-themes/)
+assert.match(read('index.js'), /export function apply/)
+for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'LICENSE', 'README.md', 'README.zh.md',
+  'locale/en.json', 'locale/zh.json', 'assets/icon.png', 'screenshots.json']) {
+  assert.ok(existsSync(join(root, file)), `missing release file: ${file}`)
+}
+const icon = readFileSync(join(root, 'assets/icon.png'))
+assert.deepEqual([...icon.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'icon must be PNG')
+assert.ok(statSync(join(root, 'assets/icon.png')).size <= 256 * 1024, 'icon must fit plugin manager limit')
+assert.equal(icon.readUInt32BE(16), 256)
+assert.equal(icon.readUInt32BE(20), 256)
+
+// --- Locale metadata ---------------------------------------------------------------
+for (const locale of ['en', 'zh']) {
+  const meta = json(`locale/${locale}.json`).meta
+  assert.ok(meta.title && meta.description, `locale ${locale} needs meta title and description`)
+  assert.ok(!meta.detail, 'README is the package detail document; no single-image detail is declared')
+}
+for (const file of ['README.md', 'README.zh.md']) {
+  assert.ok(read(file).length > 800, `${file} needs usable documentation`)
+  assert.ok(/unaffiliated|not affiliated|非官方|未获.*授权|不隶属于/.test(read(file)), `${file} must disclaim affiliation`)
+}
+const shots = JSON.parse(read('screenshots.json'))
+assert.ok(Array.isArray(shots) && shots.length >= 1 && shots.length <= 8)
+for (const path of shots) {
+  assert.ok(!path.startsWith('/') && !path.includes('..'), 'screenshot path must stay in the package')
+  assert.ok(existsSync(join(root, path)), `missing screenshot: ${path}`)
+  assert.ok(statSync(join(root, path)).size > 1000, `screenshot looks empty: ${path}`)
+}
+
+// --- Bundle hygiene -----------------------------------------------------------------
+for (const forbidden of ['fetch(', 'XMLHttpRequest', 'WebSocket', 'sendBeacon', 'eval(', 'new Function(', 'http://', 'https://']) {
+  assert.ok(!source.includes(forbidden), `client.js must not contain ${forbidden}`)
+}
+assert.ok(source.includes("id: 'dsh-deepseek-themes'"), 'browser artifact id must equal the package name')
+assert.ok(!/\b(?:document|window)\.__proto__\b/.test(source))
+new vm.Script(source, { filename: 'client.js' })
+
+// --- Palettes ------------------------------------------------------------------------
+const baseKeys = Object.keys(base.light).sort()
+assert.equal(baseKeys.length, 149)
+assert.deepEqual(Object.keys(base.dark).sort(), baseKeys)
+assert.notDeepEqual(base.light, base.dark, 'base reference must keep both DSH schemes')
+
+const context = { window: {}, console, queueMicrotask }
+vm.createContext(context)
+const harness = [
+  `const BASE_TOKEN_DATA = ${JSON.stringify(base)};`,
+  read('src/palettes.js'),
+  read('src/strings.js'),
+  read('src/settings-row.js'),
+  read('src/runtime.js'),
+  'globalThis.__VERIFY__ = { palettes: DST_PALETTES, strings: THEME_STRINGS, native: THEME_NATIVE, defaultId: THEME_DEFAULT, key: THEME_STORAGE_KEY };',
+].join('\n')
+vm.runInContext(harness, context, { filename: 'source-harness.js' })
+// vm creates objects with a different realm's prototypes; take a plain JSON copy.
+const { palettes, strings, native, defaultId, key } = JSON.parse(JSON.stringify(context.__VERIFY__))
+
+assert.equal(palettes.length, 4)
+assert.deepEqual(palettes.map((p) => p.id),
+  ['dsh-classic', 'website-cloud-white', 'web-blue-white', 'platform-fog-blue'])
+assert.equal(defaultId, 'dsh-classic')
+assert.equal(native, 'native')
+assert.equal(key, 'dsh.deepseek-themes.v1')
+assert.equal(new Set(palettes.map((p) => p.themeId)).size, 4)
+for (const p of palettes) {
+  assert.ok(['light', 'dark'].includes(p.colorScheme))
+  assert.deepEqual(Object.keys(p.tokens).sort(), baseKeys, `${p.id}: must cover every DSH theme token`)
+  for (const [name, value] of Object.entries(p.tokens)) {
+    assert.equal(typeof value, 'string', `${p.id} ${name}`)
+    assert.ok(value.length > 0 && value.length < 200 && !/;|\}|undefined|null/.test(value), `${p.id} ${name}: unsafe CSS value`)
+  }
+  assert.ok(strings.en[`name.${p.id}`] && strings.zh[`name.${p.id}`], `${p.id}: needs both names`)
+  assert.ok(strings.en[`hint.${p.id}`] && strings.zh[`hint.${p.id}`], `${p.id}: needs both hints`)
+  if (p.id === 'platform-fog-blue') {
+    assert.ok(p.mainTokens, 'platform theme needs its light main-column token map')
+    assert.deepEqual(Object.keys(p.mainTokens).sort(), baseKeys)
+  } else {
+    assert.equal(p.mainTokens, null)
+  }
+}
+for (const locale of ['en', 'zh']) {
+  for (const p of palettes) {
+    assert.ok(strings[locale][`name.${p.id}`], `${locale}: missing name for ${p.id}`)
+    assert.ok(strings[locale][`hint.${p.id}`], `${locale}: missing hint for ${p.id}`)
+  }
+  for (const k of ['heading', 'description', 'restore']) assert.ok(strings[locale][k], `${locale}: missing ${k}`)
+}
+
+// --- Readability checks over the surfaces that are plain colors ----------------------
+const parseColor = (value) => {
+  if (value.startsWith('#')) {
+    const h = value.slice(1)
+    const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h
+    assert.match(full, /^[0-9a-f]{6}$/i, `expected a hex color, got ${value}`)
+    return [...[0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255), 1]
+  }
+  const match = value.match(/^rgba?\(([^)]+)\)$/)
+  assert.ok(match, `expected a hex/rgb/rgba color, got ${value}`)
+  const parts = match[1].split(',').map((v) => Number(v.trim()))
+  assert.ok(parts.length === 3 || parts.length === 4, `bad rgb color ${value}`)
+  return [parts[0] / 255, parts[1] / 255, parts[2] / 255, parts[3] ?? 1]
+}
+/** Composite a possibly translucent color over an opaque backdrop. */
+const over = (top, backdrop) => {
+  const t = Array.isArray(top) ? top : parseColor(top)
+  const b = Array.isArray(backdrop) ? backdrop : parseColor(backdrop)
+  return [0, 1, 2].map((i) => t[i] * t[3] + b[i] * (1 - t[3]))
+}
+const luminance = (rgb) => rgb
+  .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
+const contrast = (a, b) => {
+  const x = luminance(a)
+  const y = luminance(b)
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
+}
+const report = []
+for (const p of palettes) {
+  const scopes = [['chrome', p.tokens]]
+  if (p.mainTokens) scopes.push(['light main', p.mainTokens])
+  for (const [scope, t] of scopes) {
+    const bg = t['--dsw-alias-bg-base']
+    const surface = t['--dsw-alias-bg-layer-1']
+    const secondary = t['--dsw-alias-label-secondary']
+    const primary = t['--dsw-alias-label-primary']
+    const selected = t['--dsw-alias-appearance-selected-fill']
+    const hover = t['--dsw-alias-interactive-bg-hover']
+    // [label, foreground, top color, optional opaque backdrop for a
+    // translucent top color, minimum contrast]. An omitted backdrop means the
+    // top color is opaque on its own.
+    const cases = [
+      ['primary text', primary, bg, undefined, 7],
+      ['secondary text', secondary, bg, undefined, 4.5],
+      ['link', t['--dsw-alias-link'], bg, undefined, 4.5],
+      ['solid info control', t['--dsw-alias-label-on-color'], t['--dsw-alias-button-info-fill'], undefined, 3],
+      // The chooser's description, hints and action text are small; they use
+      // the secondary token. Check every surface state the row can render.
+      ['small copy / card', secondary, surface, undefined, 4.5],
+      ['small copy / hover on base', secondary, hover, bg, 4.5],
+      ['small copy / hover on card', secondary, hover, surface, 4.5],
+      ['small copy / selected on base', secondary, selected, bg, 4.5],
+      ['small copy / selected on card', secondary, selected, surface, 4.5],
+      ['primary / selected on base', primary, selected, bg, 4.5],
+      ['primary / selected on card', primary, selected, surface, 4.5],
+    ]
+    for (const [label, fg, top, under, minimum] of cases) {
+      const background = over(top, under ?? top)
+      const ratio = contrast(over(fg, background), background)
+      assert.ok(ratio >= minimum, `${p.id} ${scope}: ${label} contrast ${ratio.toFixed(2)} is below ${minimum}:1`)
+      report.push(`${p.id.padEnd(22)} ${scope.padEnd(10)} ${label.padEnd(28)} ${ratio.toFixed(2)}:1`)
+    }
+  }
+}
+
+process.stdout.write(`Verified ${palettes.length} themes × ${baseKeys.length} tokens, metadata, files and bundle hygiene.\n`)
+process.stdout.write(report.slice(0, 12).join('\n') + `\n… ${report.length} contrast checks passed in total.\n`)

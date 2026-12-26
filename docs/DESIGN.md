@@ -1,0 +1,89 @@
+# Design notes
+
+## What a preset owns
+
+The plugin registers four real themes with DSH's client `theme` service using
+`ctx.theme.register({ id, colorScheme, tokens })`. Each preset supplies all
+**149** color tokens defined by `@deepseek-ai/dsh-client-ui-theme`
+0.3.0-rc.5: backgrounds, surfaces, text levels, borders, links, buttons,
+selection, bubbles, code blocks, Markdown, diff colors, charts, tooltip and
+toast surfaces. This is what makes the main content, tool cards and code
+blocks follow the palette rather than only recoloring the outer frame.
+
+The values are plain CSS color strings. Each built-in preset starts from the
+matching native DSH light or dark token table and replaces its semantic
+roles. The base table is checked in as `src/base-tokens.json`; presets live in
+`src/palettes.js`.
+
+## The four references
+
+| Preset | Source | What was taken |
+| --- | --- | --- |
+| `dsh-classic` | DeepSeek Harness marketing page | The dark hero's near-black blue atmosphere, the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (`#4d6bfe`, `#5686fe`, `#7aaaFF` for dark-surface accent text). |
+| `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradient (`#FDFEFF` → `#D2DFF1` / `#B7C7E5`), deep navy ink and the bright blue call to action. Converted into light semantic tokens plus a very restrained static background wash. |
+| `web-blue-white` | DeepSeek Web login and API docs | Pure white surfaces, neutral light-gray separators, original blue action pill (`#3964FE`, `#4D6BFE`), dark neutral ink. Flatter than Cloud White: no gradient wash. |
+| `platform-fog-blue` | DeepSeek Open Platform landing/login | The steel-blue-to-charcoal left mist field (`#668BB5 → #506270 → #273955 → #111315`), the bright blue banner (`#3B82F6`, `#7EACF9`) and the right-hand white surface with ink-black primary action. |
+
+The four names are labels for this plugin; they are not DeepSeek product or
+theme names. Marketing sites do not specify every state of a coding chat UI,
+so the remaining roles (e.g. diff colors, warning/success states, code
+highlight colors) reuse DSH's native semantic colors and are checked against
+the chosen surfaces.
+
+## Mixed surfaces in Platform Fog Blue
+
+The Open Platform reference is a split composition. A single global token
+table cannot express "dark steel-blue chrome, white task canvas".
+
+`platform-fog-blue` therefore:
+
+1. uses a dark token table globally, so the frame, overlays, menus and portals
+   have the right dark chrome semantics;
+2. injects a scoped copy of the light token table on the native main-column
+   container, giving the task area its white background, dark text, light
+   cards and ink-black primary controls;
+3. paints the static fog gradient on the marked frame and sidebar containers.
+
+The only DOM metadata the plugin adds are its own data attributes
+(`data-dsh-dst-theme` on `<html>`, `data-dsh-dst-frame` on the frame and
+`data-dsh-dst-region="main|sidebar|rightbar"` on the column wrappers).
+Cleanup removes them on disable/uninstall. No host elements are moved,
+replaced or cloned.
+
+## Settings surface
+
+The row is registered into DSH's root `settings.general.item` list with
+locale-bound strings (namespace `deepseekThemes`, English and Simplified
+Chinese). It renders four preview cards and a native-restore button using
+only DSH semantic tokens for its own text, borders, focus ring, hover and
+selected states. React comes from DSH's module loader; nothing is imported
+from client packages.
+
+The stored preference is the only state: localStorage key
+`dsh.deepseek-themes.v1`, value `dsh-classic`,
+`website-cloud-white`, `web-blue-white`, `platform-fog-blue` or `native`.
+
+## Native hand-off
+
+Custom theme ids are registered through DSH's own theme service, and DSH's
+built-in preference is not overwritten when one is selected. Choosing the
+restore action sets DSH's built-in preference to `system`. Choosing one of
+DSH's built-in Light / Dark / Follow-system buttons while a preset is active
+is observed through `theme/change`; the plugin records `native` and removes
+its own attribute. Disposing the plugin's registrations makes DSH unregister
+the custom themes and restore the native preference.
+
+## Deliberate non-goals
+
+- No wallpaper, video, animation, particles, or startup splash.
+- No typography, spacing, radius, layout or component rewrites.
+- No icons copied from DeepSeek or third parties.
+- No network requests, telemetry, host routes, credentials or filesystem
+  access.
+- No dependencies and no install-time scripts.
+
+The cost of a color-only theme is that a future DSH release could rename
+tokens or change the native layout markers used by Platform Fog Blue. The
+manifest therefore declares a narrow `0.3.0-rc.5..<0.4.0-0` range and the
+decoration / marker use is isolated so token colors keep working even if a
+gradient or the scoped light main pane cannot attach.

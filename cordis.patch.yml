@@ -1,0 +1,7 @@
+# dsh-deepseek-themes bundle patch.
+#
+# One inert Host row makes the bundle installable and lets the theme service
+# register its four themes. All appearance and settings UI live in client.js.
+- insert:
+    - id: deepseek-themes
+      name: dsh-deepseek-themes

@@ -1,0 +1,76 @@
+{
+  "name": "dsh-deepseek-themes",
+  "version": "1.0.0",
+  "description": "Unofficial community theme pack: four full-interface color themes for DeepSeek Harness inspired by DeepSeek's official websites — DSH Classic, Website Cloud White, Web Blue & White, and Platform Fog Blue. Colors only; no network access, telemetry, or data collection.",
+  "type": "module",
+  "license": "MIT",
+  "author": "dsh-deepseek-themes contributors",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "theme",
+    "skin",
+    "palette"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets/icon.png",
+    "assets/screenshots/*.png",
+    "screenshots.json",
+    "src",
+    "scripts",
+    "docs",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/dsh-deepseek-themes.git"
+  },
+  "homepage": "https://github.com/OWNER/dsh-deepseek-themes#readme",
+  "bugs": {
+    "url": "https://github.com/OWNER/dsh-deepseek-themes/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.5 <0.4.0-0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/verify.mjs",
+    "prepack": "node scripts/build.mjs && node scripts/verify.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "compatibility": {
+      "dsh": ">=0.3.0-rc.5 <0.4.0-0",
+      "profiles": [
+        "desktop",
+        "web"
+      ]
+    }
+  }
+}

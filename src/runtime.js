@@ -1,0 +1,501 @@
+/*
+ * Browser runtime for dsh-deepseek-themes.
+ *
+ * Reads the stored preset, registers four native ThemeDefinitions with DSH's
+ * theme service, keeps the selected one active, and renders a General
+ * settings row. The palette only changes CSS color tokens; no layout, text,
+ * network access, storage outside this browser, or host route is added.
+ */
+
+const DST_THEME_ATTR = 'data-dsh-dst-theme'
+const DST_FRAME_ATTR = 'data-dsh-dst-frame'
+const DST_REGION_ATTR = 'data-dsh-dst-region'
+const DST_STYLE_ID = 'dsh-deepseek-themes/style'
+const DST_STYLE_SOURCE = 'dsh-deepseek-themes'
+
+/** The official token baseline plus each preset's own roles. */
+function dstBuildPalettes() {
+  return THEMES.map((preset) => ({
+    ...preset,
+    tokens: Object.assign({}, BASE_TOKEN_DATA[preset.base], preset.overrides),
+    mainTokens: preset.mainOverrides
+      ? Object.assign({}, BASE_TOKEN_DATA.light, preset.mainOverrides)
+      : null,
+    themeId: `${THEME_ID_PREFIX}${preset.id}`,
+  }))
+}
+
+const DST_PALETTES = dstBuildPalettes()
+
+function dstStyleDeclarations(tokens) {
+  return Object.keys(tokens).sort()
+    .map((name) => `  ${name}: ${tokens[name]};`)
+    .join('\n')
+}
+
+function dstBuildStyleText() {
+  const platform = DST_PALETTES.find((preset) => preset.id === 'platform-fog-blue')
+  return `
+/* ---- settings row: follows the active DSH theme tokens ---- */
+.dst-row {
+  container: dsh-deepseek-themes / inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+}
+.dst-row__title {
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.dst-row__description {
+  margin-top: 2px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.dst-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.dst-card {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-xl);
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .dst-card:hover:not([aria-pressed='true']) {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+.dst-card[aria-pressed='true'] {
+  border-color: var(--dsw-alias-appearance-selected-border);
+  background: var(--dsw-alias-appearance-selected-fill);
+}
+.dst-card:focus-visible,
+.dst-reset:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+.dst-preview {
+  position: relative;
+  display: block;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+}
+.dst-preview__line {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  width: 30%;
+  height: 3px;
+  border-radius: 2px;
+  opacity: 0.72;
+}
+.dst-preview__line--short {
+  top: 16px;
+  width: 21%;
+  opacity: 0.36;
+}
+.dst-preview__page {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 34%;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+}
+.dst-preview__chip {
+  position: absolute;
+  left: 8px;
+  bottom: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.32);
+}
+.dst-card__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.dst-card__name {
+  overflow: hidden;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dst-card__hint {
+  display: block;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+}
+.dst-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--dsw-alias-button-info-fill);
+  color: var(--dsw-alias-label-on-color);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+}
+.dst-reset {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 9px;
+  border: 0.5px solid transparent;
+  border-radius: var(--dsw-radius-lg, 8px);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .dst-reset:hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+    color: var(--dsw-alias-label-primary);
+  }
+}
+@container dsh-deepseek-themes (max-width: 720px) {
+  .dst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container dsh-deepseek-themes (max-width: 359px) {
+  .dst-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- DSH Classic: quiet navy atmosphere above the graphite work surface ---- */
+html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='main'] {
+  background-color: var(--dsw-alias-bg-base);
+  background-image:
+    radial-gradient(92% 44% at 50% -6%, rgba(53, 102, 190, 0.28) 0%, rgba(25, 56, 104, 0.10) 42%, rgba(14, 19, 27, 0) 74%);
+}
+
+/* ---- Website Cloud White: the soft white-to-pale-blue field of deepseek.com ---- */
+html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='main'] {
+  background-color: var(--dsw-alias-bg-base);
+  background-image:
+    radial-gradient(70% 44% at 16% -4%, rgba(188, 205, 236, 0.58) 0%, rgba(221, 234, 252, 0.24) 42%, rgba(247, 250, 255, 0) 76%),
+    radial-gradient(60% 48% at 88% -8%, rgba(180, 210, 250, 0.54) 0%, rgba(226, 239, 255, 0.22) 46%, rgba(247, 250, 255, 0) 78%),
+    linear-gradient(180deg, #ffffff 0%, #f5f9ff 44%, #edf5ff 100%);
+}
+html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='sidebar'] {
+  background-image: linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
+}
+html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] {
+  background-image: linear-gradient(180deg, #f8fbff 0%, #f1f7ff 100%);
+}
+
+/* ---- Platform Fog Blue: dark steel-blue chrome, light task column ---- */
+html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}] {
+  background-color: #111315;
+  background-image: linear-gradient(155deg, #668bb5 0%, #506270 26%, #2b3a49 55%, #111315 100%);
+}
+html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}]::before {
+  background: linear-gradient(90deg, #668bb5 0%, #3d566c 48%, #111315 100%);
+}
+html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='sidebar'] {
+  background-color: #273955;
+  background-image: linear-gradient(162deg, #668bb5 0%, #506270 34%, #273955 68%, #111315 100%);
+  border-right-color: rgba(190, 220, 255, 0.14);
+}
+html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='rightbar'] {
+  background-color: #1b2a37;
+  background-image: linear-gradient(160deg, #506270 0%, #273955 46%, #111315 100%);
+  border-left-color: rgba(190, 220, 255, 0.12);
+}
+html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='main'] {
+  color-scheme: light;
+${platform.mainTokens ? dstStyleDeclarations(platform.mainTokens) : ''}
+}
+`
+}
+
+function dstReadStoredTheme() {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function dstStoreTheme(id) {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, id)
+  } catch {
+    /* A locked-down browser may refuse localStorage; the choice still works for this session. */
+  }
+}
+
+function dstNormalizeId(id) {
+  if (id === THEME_NATIVE) return THEME_NATIVE
+  return DST_PALETTES.some((preset) => preset.id === id) ? id : THEME_DEFAULT
+}
+
+/** Mark the four native application containers. Only our own data-* attributes are touched. */
+function dstMarkRegions() {
+  if (typeof document === 'undefined') return
+  for (const right of document.querySelectorAll('[data-rightbar-col]')) {
+    const main = right.previousElementSibling
+    const sidebar = main ? main.previousElementSibling : null
+    const frame = right.parentElement
+    if (frame) frame.setAttribute(DST_FRAME_ATTR, '')
+    if (main) main.setAttribute(DST_REGION_ATTR, 'main')
+    if (sidebar) sidebar.setAttribute(DST_REGION_ATTR, 'sidebar')
+    right.setAttribute(DST_REGION_ATTR, 'rightbar')
+  }
+}
+
+function dstClearRegions() {
+  if (typeof document === 'undefined') return
+  for (const attr of [DST_FRAME_ATTR, DST_REGION_ATTR]) {
+    for (const element of document.querySelectorAll(`[${attr}]`)) element.removeAttribute(attr)
+  }
+}
+
+function dstApply(ctx, React) {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return
+  const { theme, locale, slots } = ctx
+  const doc = document
+  const html = doc.documentElement
+
+  let activeId = dstNormalizeId(dstReadStoredTheme())
+  let disposed = false
+  let themeDisposers = []
+  let styleElement = null
+  let observer = null
+  let scheduled = false
+  let offThemeChange = null
+  let offLocale = null
+  const listeners = new Set()
+  let currentHandle = null
+
+  const byId = new Map(DST_PALETTES.map((preset) => [preset.id, preset]))
+  const activePalette = () => byId.get(activeId) || null
+
+  const notify = () => {
+    for (const listener of [...listeners]) {
+      try { listener() } catch { /* one failed subscriber must not break the theme */ }
+    }
+  }
+
+  const subscribe = (listener) => {
+    listeners.add(listener)
+    return () => listeners.delete(listener)
+  }
+
+  const refreshRegions = () => {
+    if (disposed) return
+    dstMarkRegions()
+  }
+
+  const scheduleRegions = () => {
+    if (disposed || scheduled) return
+    scheduled = true
+    const run = () => {
+      scheduled = false
+      if (!disposed) refreshRegions()
+    }
+    if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(run)
+    else window.setTimeout(run, 16)
+  }
+
+  const paintThemeAttribute = () => {
+    if (activeId === THEME_NATIVE) html.removeAttribute(DST_THEME_ATTR)
+    else html.setAttribute(DST_THEME_ATTR, activeId)
+  }
+
+  /** Apply the active preset through DSH's registered theme ids (or return to native appearance). */
+  const enforceActiveTheme = () => {
+    if (disposed) return
+    if (activeId === THEME_NATIVE) {
+      paintThemeAttribute()
+      refreshRegions()
+      return
+    }
+    const preset = activePalette()
+    paintThemeAttribute()
+    refreshRegions()
+    try {
+      if (theme.getTheme().active.id !== preset.themeId) theme.setTheme(preset.themeId)
+    } catch {
+      /* The theme service remains authoritative; the next theme/change retries. */
+    }
+  }
+
+  const onThemeChange = () => {
+    if (disposed) return
+    if (activeId !== THEME_NATIVE && theme.getTheme().active.id !== activePalette().themeId) {
+      // A built-in appearance cube or a restored settings document moved the
+      // host off our registered theme. Treat that as an intentional return to
+      // native appearance, so those controls never look broken.
+      activeId = THEME_NATIVE
+      dstStoreTheme(THEME_NATIVE)
+      paintThemeAttribute()
+      refreshRegions()
+      notify()
+      return
+    }
+    paintThemeAttribute()
+    refreshRegions()
+  }
+
+  const selectTheme = (id) => {
+    if (disposed) return
+    if (id !== THEME_NATIVE && !byId.has(id)) return
+    const changed = id !== activeId
+    activeId = id
+    dstStoreTheme(id)
+    if (id === THEME_NATIVE) {
+      html.removeAttribute(DST_THEME_ATTR)
+      refreshRegions()
+      try {
+        if (theme.getTheme().preference !== 'system') theme.setTheme('system')
+      } catch { /* ignore */ }
+    } else {
+      enforceActiveTheme()
+    }
+    if (changed) notify()
+  }
+
+  const createRow = () => createDeepSeekThemesRow(React, {
+    themes: DST_PALETTES,
+    getActiveId: () => activeId,
+    selectTheme,
+    subscribe,
+    locale,
+  })
+
+  ctx.effect(() => {
+    // Locale strings for the row (English and Simplified Chinese).
+    const disposeEn = locale.register(THEME_LOCALE_NS, 'en', THEME_STRINGS.en)
+    const disposeZh = locale.register(THEME_LOCALE_NS, 'zh', THEME_STRINGS.zh)
+    if (typeof locale.subscribe === 'function') {
+      offLocale = locale.subscribe(() => notify())
+    }
+
+    // Style sheet for the settings row and the few non-color decorative surfaces.
+    styleElement = doc.createElement('style')
+    styleElement.id = DST_STYLE_ID
+    styleElement.textContent = dstBuildStyleText()
+    ;(doc.head || html).appendChild(styleElement)
+
+    // Register real themes with DSH's theme service. Custom ids are process-local,
+    // so choosing one never rewrites the user's built-in light/dark/system setting.
+    themeDisposers = DST_PALETTES.map((preset) => theme.register({
+      id: preset.themeId,
+      colorScheme: preset.colorScheme,
+      tokens: preset.tokens,
+    }))
+
+    offThemeChange = ctx.on('theme/change', onThemeChange)
+
+    // Browser reality: React may remount the frame. Keep the four region markers fresh.
+    observer = new MutationObserver((records) => {
+      for (const record of records) {
+        if (record.addedNodes && record.addedNodes.length > 0) { scheduleRegions(); break }
+      }
+    })
+    observer.observe(doc.documentElement, { childList: true, subtree: true })
+
+    // Settings → General → our row.
+    const makeRow = createRow()
+    const scope = slots.inject('settings.general.item', () => slots.register({
+      name: 'settings.general.item',
+      id: 'deepseek-themes',
+      order: 12,
+    }, makeRow))
+
+    // Initial application.
+    paintThemeAttribute()
+    refreshRegions()
+    if (activeId === THEME_NATIVE) {
+      // Leave the user's current built-in appearance alone until they pick a preset.
+      if (theme.getTheme().preference === 'system') {
+        // already following the system; nothing to write
+      }
+    } else {
+      try { theme.setTheme(activePalette().themeId) } catch { /* ignored */ }
+    }
+
+    try {
+      currentHandle = Object.freeze({
+        presets: DST_PALETTES.map((preset) => ({ id: preset.id, colorScheme: preset.colorScheme })),
+        get active() { return activeId },
+        get registered() { return DST_PALETTES.map((preset) => preset.themeId) },
+        select: selectTheme,
+      })
+      window.__DSH_DEEPSEEK_THEMES__ = currentHandle
+    } catch { currentHandle = null }
+
+    return () => {
+      disposed = true
+      if (typeof offThemeChange === 'function') {
+        try { offThemeChange() } catch { /* already detached */ }
+      }
+      if (typeof offLocale === 'function') {
+        try { offLocale() } catch { /* already detached */ }
+      }
+      if (observer) observer.disconnect()
+      observer = null
+      try { if (typeof scope === 'function') scope() } catch { /* already detached */ }
+      // Remove the registered themes before restoring page state. Removing the
+      // active custom theme makes the theme service fall back to the user's
+      // native preference without any extra write.
+      for (const dispose of [...themeDisposers].reverse()) {
+        try { dispose() } catch { /* already disposed */ }
+      }
+      themeDisposers = []
+      for (const dispose of [disposeZh, disposeEn]) {
+        try { dispose() } catch { /* already disposed */ }
+      }
+      if (styleElement) styleElement.remove()
+      styleElement = null
+      dstClearRegions()
+      html.removeAttribute(DST_THEME_ATTR)
+      listeners.clear()
+      if (currentHandle !== null && window.__DSH_DEEPSEEK_THEMES__ === currentHandle) {
+        try { delete window.__DSH_DEEPSEEK_THEMES__ } catch { window.__DSH_DEEPSEEK_THEMES__ = undefined }
+      }
+    }
+  }, 'deepseek-themes: runtime')
+}
