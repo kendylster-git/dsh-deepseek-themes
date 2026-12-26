@@ -1,20 +1,19 @@
 # Release checklist — before official publication
 
-This checkout is the **release candidate**. It has been installed from its
-local directory and exercised in DSH 0.3.0-rc.5 on Windows Desktop. Nothing
-has been published to npm, pushed to a public GitHub repository, or submitted
-to the DSH-market catalog yet.
+This checkout has been installed from its local directory and exercised in
+DSH 0.3.0-rc.5 on Windows Desktop. The public GitHub repository is live at
+<https://github.com/kendylster-git/dsh-deepseek-themes> on branch `main` with
+the `dsh-plugin` topic. The npm package and DSH-market catalog entry have not
+been published yet.
 
 ## 1. Decide the release identity
 
 The npm name `dsh-deepseek-themes` and version `1.0.0` are free as of the
-release-candidate build. Before publishing, replace `OWNER` in these places
-with the GitHub user or organisation that will host the repository:
+release-candidate build. The release identity is `kendylster-git`, already set
+in these places:
 
 - `package.json`: `repository.url`, `homepage`, `bugs.url`
-- the submission entry: copy
-  `docs/submission/OWNER__dsh-deepseek-themes.yml` to
-  `<owner>__dsh-deepseek-themes.yml` and replace `OWNER` in `url` and `name`
+- `docs/submission/kendylster-git__dsh-deepseek-themes.yml`
 
 Keep the repository name `dsh-deepseek-themes` so the catalog `name` stays
 `<owner>/dsh-deepseek-themes`.
@@ -26,6 +25,11 @@ Keep the repository name `dsh-deepseek-themes` so the catalog `name` stays
    `package.json`, `cordis.patch.yml`, `client.js` and `index.js`).
 3. Add the GitHub topic **`dsh-plugin`**.
 4. Wait until the public repository has existed for **at least one day**.
+
+Steps 1–3 are done: the public repository was created on 2026-12-26 at
+09:03:27 UTC (17:03:27 Asia/Shanghai), `origin` points at it, `main` tracks
+`origin/main`, and topics include `dsh-plugin`. The catalog one-day age gate
+becomes eligible on 2026-12-27 at 09:03:27 UTC (17:03:27 Asia/Shanghai).
 
 The catalog's CI checks the `dsh.bundle` manifest in `package.json`, the
 repository age and the submission file. `dsh.bundle.patch` is present and
@@ -66,8 +70,8 @@ file at:
 data/plugins/<owner>__dsh-deepseek-themes.yml
 ```
 
-Use the prepared draft in `docs/submission/OWNER__dsh-deepseek-themes.yml`
-(fill in `OWNER`). Its category is **`theme`**, which is required for the
+Use the prepared owner-named draft in
+`docs/submission/kendylster-git__dsh-deepseek-themes.yml`. Its category is **`theme`**, which is required for the
 entry to appear in DSH-market's dedicated **Themes** tab rather than under
 UI Enhancements. Do not edit the generated READMEs by hand and do not add
 comments to the YAML. One entry per plugin; this repository ships one plugin
@@ -171,5 +175,13 @@ entry containing four selectable presets.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.
-- No npm publication, GitHub repository, GitHub topic or catalog PR has been
-  created yet by this task.
+- GitHub publication pass: Git Credential Manager authenticated the
+  `kendylster-git` account; the GitHub API created the public repository
+  `kendylster-git/dsh-deepseek-themes` with `main` as default branch. The
+  local `origin` was set to
+  `https://github.com/kendylster-git/dsh-deepseek-themes.git`, `main` was
+  pushed with upstream tracking, and topics now include `dsh-plugin`.
+  `package.json` repository/homepage/bugs point at that owner, and the
+  submission draft is `docs/submission/kendylster-git__dsh-deepseek-themes.yml`.
+  Verification asserts the owner metadata and that the old `OWNER`
+  placeholders are gone. No npm publication or catalog PR has been created.
