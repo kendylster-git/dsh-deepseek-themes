@@ -105,7 +105,8 @@ entry containing four selectable presets.
   sampled DSH Classic background tones run from deep blue `#1f3d63` near the
   top centre down to graphite `#0e131b`; sampled Website Cloud White runs from
   `#b0cdf3` pale-blue cloud to white. Web Blue & White still has a `#ffffff`
-  main canvas and a `#e9eef3` sidebar; its top strip stayed `#fafafa`.
+  main canvas; its top window bar and sidebar share `#dce4ec` after the
+  final chrome adjustment.
   Platform Fog Blue was checked again against its existing main-only capture.
   The refreshed screenshots come from a real blank new session; the sidebar
   detail crop contains only generic navigation and no personal content.

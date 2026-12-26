@@ -254,12 +254,6 @@ html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] {
     linear-gradient(180deg, #e9f3ff 0%, #f1f8ff 48%, #e6f1ff 100%);
 }
 
-/* ---- Web Blue & White: the main canvas stays flat white; only the sidebar is gray ---- */
-html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='sidebar'] {
-  --dsw-specific-sidebar-fill: #e9eef3;
-  background-color: var(--dsw-specific-sidebar-fill);
-}
-
 /* ---- Platform Fog Blue: dark steel-blue chrome, light task column ---- */
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}] {
   background-color: #111315;

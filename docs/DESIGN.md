@@ -21,7 +21,7 @@ roles. The base table is checked in as `src/base-tokens.json`; presets live in
 | --- | --- | --- |
 | `dsh-classic` | DeepSeek Harness marketing page | The dark hero's deep blue atmosphere (#23466F → #1B3658 → #14283F → #0E131B, with a lighter blue glow at the upper right), the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (#4d6bfe, #5686fe, #7aaaFF for dark-surface accent text). The static navy-to-graphite gradient covers the main canvas, with a shorter echo on the sidebars. |
 | `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradients (white, #FDFEFF, #D2DFF1 and #B7C7E5, built from layered #A0C3F0/#92BBF1 radial washes), deep navy ink and the bright blue call to action. The main canvas keeps a white centre with blue cloud banks at the upper corners and a cool lower wash; both sidebars carry their own softer cloud gradients. |
-| `web-blue-white` | DeepSeek Web login and API docs | Pure white canvas, neutral light-gray separators, original blue action pill (#3964FE, #4D6BFE), dark neutral ink. Flatter than Cloud White: no main-canvas gradient. Per the requested revision, its sidebar is a deeper neutral gray #E9EEF3 (scoped to the sidebar so the white title bar and canvas stay unchanged). |
+| `web-blue-white` | DeepSeek Web login and API docs | Pure white canvas, neutral light-gray separators, original blue action pill (#3964FE, #4D6BFE), dark neutral ink. Flatter than Cloud White: no main-canvas gradient. Per the requested revision, its top window bar and sidebar share a deeper neutral gray #DCE4EC through the same `--dsw-specific-sidebar-fill` token. The white canvas and blue actions stay unchanged. |
 | `platform-fog-blue` | DeepSeek Open Platform landing/login | The steel-blue-to-charcoal left mist field (`#668BB5 → #506270 → #273955 → #111315`), the bright blue banner (`#3B82F6`, `#7EACF9`) and the right-hand white surface with ink-black primary action. |
 
 The four names are labels for this plugin; they are not DeepSeek product or
@@ -40,8 +40,8 @@ Link and muted-text tokens were also deepened/brightened for the strongest
 gradient tone, and verification checks those flat stress colors. The tokens
 keep text, cards, bubbles and controls readable; the gradient supplies the
 character of each page. Platform Fog Blue keeps the split treatment described
-below and Web Blue & White keeps a pure white canvas with only the sidebar
-gray deepened.
+below and Web Blue & White keeps a pure white canvas with its top window bar
+and sidebar sharing the deeper gray chrome fill.
 
 ## Mixed surfaces in Platform Fog Blue
 

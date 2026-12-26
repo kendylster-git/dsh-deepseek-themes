@@ -284,7 +284,7 @@ const WEB_BLUE_WHITE_OVERRIDES = {
   '--dsw-alias-state-business-tertiary': '#e3ecff',
   '--dsw-alias-turn-trigger-bg': '#f7f8fa',
   '--dsw-alias-turn-trigger-bg-hover': 'rgba(17, 24, 39, 0.06)',
-  '--dsw-specific-sidebar-fill': '#fafafa',
+  '--dsw-specific-sidebar-fill': '#dce4ec',
   '--dsw-specific-sidebar-nav-item-active': '#eef3ff',
   '--dsw-specific-sidebar-nav-item-active-accent': '#d7e3ff',
   '--dsw-specific-sidebar-right-flash': '#3964fe',

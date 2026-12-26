@@ -212,10 +212,12 @@ for (const [role, token] of [
 ]) {
   flatContrast(cloud[token], '#a3ccf5', 4.5, `website-cloud-white on #a3ccf5 cloud / ${role}`)
 }
-flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-secondary'], '#e9eef3', 4.5,
-  'web-blue-white small text on #e9eef3 sidebar')
-flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-primary'], '#e9eef3', 4.5,
-  'web-blue-white primary text on #e9eef3 sidebar')
+assert.equal(tokenTable('web-blue-white')['--dsw-specific-sidebar-fill'], '#dce4ec',
+  'Web Blue & White top bar and sidebar must share the deeper gray chrome fill')
+flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-secondary'], '#dce4ec', 4.5,
+  'web-blue-white small text on #dce4ec chrome')
+flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-primary'], '#dce4ec', 4.5,
+  'web-blue-white primary text on #dce4ec chrome')
 
 process.stdout.write(`Verified ${palettes.length} themes × ${baseKeys.length} tokens, metadata, files and bundle hygiene.\n`)
 process.stdout.write(report.slice(0, 12).join('\n') + `\n… ${report.length} contrast checks passed in total.\n`)

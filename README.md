@@ -15,7 +15,7 @@ bundle; no dependencies, network requests, telemetry, or install scripts.
 | --- | --- | --- |
 | **DSH Classic** / DSH 经典 | [deepseek.com/harness](https://www.deepseek.com/harness/) | A visible deep-navy-to-graphite gradient atmosphere, graphite surfaces and bubbles, near-white text, DeepSeek Blue actions. |
 | **Website Cloud White** / 官网云白 | [deepseek.com](https://www.deepseek.com/) | Layered white-to-pale-blue cloud gradients across the canvas and sidebars, navy ink, blue buttons and selection. |
-| **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Flat pure white canvas, a deeper neutral-gray sidebar, DeepSeek Blue primary actions. |
+| **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Flat pure white canvas; the top window bar and sidebar share a deeper neutral gray (#DCE4EC); DeepSeek Blue primary actions. |
 | **Platform Fog Blue** / 开放平台雾蓝 | [platform.deepseek.com](https://platform.deepseek.com/) | Steel-blue to charcoal fog gradient on the title bar and sidebars, white task canvas, ink-black primary buttons, bright blue accents. |
 
 Each preset changes the whole interface, including the chat transcript,
@@ -36,9 +36,9 @@ published).
 | **Web Blue & White** | **Platform Fog Blue** |
 | ![Web Blue & White](assets/screenshots/web-blue-white.png) | ![Platform Fog Blue](assets/screenshots/platform-fog-blue.png) |
 
-Detail — the deeper neutral-gray sidebar in **Web Blue & White** (generic
+Detail — the shared deeper neutral-gray top bar and sidebar in **Web Blue & White** (generic
 navigation only; workspaces and sessions omitted):
-![Web Blue & White sidebar detail](assets/screenshots/web-sidebar.png)
+![Web Blue & White top bar and sidebar detail](assets/screenshots/web-sidebar.png)
 
 ## Install
 

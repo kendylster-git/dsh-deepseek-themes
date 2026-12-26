@@ -292,7 +292,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-state-business-tertiary': '#e3ecff',
       '--dsw-alias-turn-trigger-bg': '#f7f8fa',
       '--dsw-alias-turn-trigger-bg-hover': 'rgba(17, 24, 39, 0.06)',
-      '--dsw-specific-sidebar-fill': '#fafafa',
+      '--dsw-specific-sidebar-fill': '#dce4ec',
       '--dsw-specific-sidebar-nav-item-active': '#eef3ff',
       '--dsw-specific-sidebar-nav-item-active-accent': '#d7e3ff',
       '--dsw-specific-sidebar-right-flash': '#3964fe',
@@ -569,7 +569,7 @@ window.__ModuleLoader__.load({
         'name.website-cloud-white': 'Website Cloud White',
         'hint.website-cloud-white': 'Cloud gradient · pale blue · navy ink',
         'name.web-blue-white': 'Web Blue & White',
-        'hint.web-blue-white': 'Pure white · deeper gray sidebar · blue accent',
+        'hint.web-blue-white': 'Pure white · deeper gray chrome · blue accent',
         'name.platform-fog-blue': 'Platform Fog Blue',
         'hint.platform-fog-blue': 'Fog-blue chrome · white canvas · ink-black actions',
       },
@@ -582,7 +582,7 @@ window.__ModuleLoader__.load({
         'name.website-cloud-white': '官网云白',
         'hint.website-cloud-white': '云雾渐变 · 淡天蓝 · 深海军蓝文字',
         'name.web-blue-white': '网页版蓝白',
-        'hint.web-blue-white': '纯白底 · 加深灰侧栏 · DeepSeek 蓝',
+        'hint.web-blue-white': '纯白底 · 加深灰外框 · DeepSeek 蓝',
         'name.platform-fog-blue': '开放平台雾蓝',
         'hint.platform-fog-blue': '雾蓝外框 · 白色主区 · 墨黑按钮',
       },
@@ -912,12 +912,6 @@ window.__ModuleLoader__.load({
       background-image:
         radial-gradient(120% 32% at 50% 0%, rgba(174, 207, 247, 0.62) 0%, rgba(210, 230, 253, 0.30) 52%, rgba(241, 248, 255, 0) 82%),
         linear-gradient(180deg, #e9f3ff 0%, #f1f8ff 48%, #e6f1ff 100%);
-    }
-
-    /* ---- Web Blue & White: the main canvas stays flat white; only the sidebar is gray ---- */
-    html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='sidebar'] {
-      --dsw-specific-sidebar-fill: #e9eef3;
-      background-color: var(--dsw-specific-sidebar-fill);
     }
 
     /* ---- Platform Fog Blue: dark steel-blue chrome, light task column ---- */

@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | **DSH 经典** | [deepseek.com/harness](https://www.deepseek.com/harness/) | 明显的深蓝到石墨渐变氛围，石墨色面板与气泡、近白文字、DeepSeek 蓝操作色。 |
 | **官网云白** | [deepseek.com](https://www.deepseek.com/) | 主区与侧栏都有白到淡蓝的层叠云雾渐变、深海军蓝文字、蓝色按钮与选中态。 |
-| **网页版蓝白** | [chat.deepseek.com](https://chat.deepseek.com/) · [API 文档](https://api-docs.deepseek.com/zh-cn/) | 干净的纯白主区、加深的中性灰侧栏、DeepSeek 蓝主操作。 |
+| **网页版蓝白** | [chat.deepseek.com](https://chat.deepseek.com/) · [API 文档](https://api-docs.deepseek.com/zh-cn/) | 干净的纯白主区；顶部窗口栏与左侧栏统一为加深的中性灰（#DCE4EC）；DeepSeek 蓝主操作。 |
 | **开放平台雾蓝** | [platform.deepseek.com](https://platform.deepseek.com/) | 标题栏与左右侧栏是雾蓝到炭黑的渐变；主内容白底黑字；墨黑主按钮、亮蓝强调。 |
 
 每套预设都改**整个界面**：聊天正文、消息气泡、输入框、工具卡、代码块、Markdown、菜单和弹层都会跟随，而不只是外框。配色按可读的明暗搭配选取；文字、图标、控件和状态色仍然走 DSH 原生的语义 token。
@@ -27,8 +27,8 @@
 | **网页版蓝白** | **开放平台雾蓝** |
 | ![网页版蓝白](assets/screenshots/web-blue-white.png) | ![开放平台雾蓝](assets/screenshots/platform-fog-blue.png) |
 
-细节图：**网页版蓝白**加深后的中性灰侧栏（只保留通用导航，没有工作区和会话内容）：
-![网页版蓝白侧栏细节](assets/screenshots/web-sidebar.png)
+细节图：**网页版蓝白**统一加深的顶部栏与中性灰侧栏（只保留通用导航，没有工作区和会话内容）：
+![网页版蓝白顶部栏与侧栏细节](assets/screenshots/web-sidebar.png)
 
 ## 安装
 

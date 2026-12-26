@@ -20,11 +20,12 @@ follows [Semantic Versioning](https://semver.org/).
   pages again: DSH Classic now shows a clearly visible navy-to-graphite
   gradient over the main canvas and sidebars, and Website Cloud White uses
   stronger layered white-to-pale-blue cloud gradients on its canvas and
-  sidebars. Web Blue & White keeps its flat white canvas and changes only
-  the sidebar to a deeper neutral gray (#E9EEF3). Platform Fog Blue is
-  unchanged. Link/accent and muted text colors were rebalanced for the
-  brighter gradient tones; 67 contrast checks now cover the gradient stress
-  colors and the gray sidebar as well as the normal token surfaces.
+  sidebars. Web Blue & White keeps its flat white canvas and uses one deeper
+  neutral gray (#DCE4EC) for both the top window bar and the sidebar.
+  Platform Fog Blue is unchanged. Link/accent and muted text colors were
+  rebalanced for the brighter gradient tones; 67 contrast checks now cover
+  the gradient stress colors and the deeper gray chrome as well as the
+  normal token surfaces.
 - Original 256 px icon and real DSH screenshots for the marketplace listing.
 - Zero-dependency build and verification scripts.
 
