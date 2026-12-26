@@ -13,7 +13,7 @@ bundle; no dependencies, network requests, telemetry, or install scripts.
 
 | Theme (English / 中文) | Reference | Character |
 | --- | --- | --- |
-| **DSH Classic** / DSH 经典 | [deepseek.com/harness](https://www.deepseek.com/harness/) | A deep-navy-to-graphite gradient across the top of the canvas, a softer blue-gray glow rising from the lower-left, graphite surfaces and bubbles, near-white text, DeepSeek Blue actions. |
+| **DSH Classic** / DSH 经典 | [deepseek.com/harness](https://www.deepseek.com/harness/) | A deep-navy-to-graphite gradient across the top of the canvas, a softer blue-gray glow rising from the lower-left and easing gently beneath the active-chat composer, graphite surfaces and bubbles, near-white text, DeepSeek Blue actions. |
 | **Website Cloud White** / 官网云白 | [deepseek.com](https://www.deepseek.com/) | Layered white-to-pale-blue cloud gradients on the main canvas; deeper mist-blue chrome (#AAC9EE → #C5DBF4) on the top window bar and sidebar, and (#B1CFEE → #C8DDF4) on the right auxiliary sidebar; navy ink and blue actions. |
 | **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Flat pure white canvas; the top window bar and sidebar share a deeper neutral gray (#DCE4EC); DeepSeek Blue primary actions. |
 | **Platform Fog Blue** / 开放平台雾蓝 | [platform.deepseek.com](https://platform.deepseek.com/) | Steel-blue to charcoal fog gradient on the title bar and sidebars, white task canvas, ink-black primary buttons, bright blue accents. |

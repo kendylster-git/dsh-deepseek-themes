@@ -66,6 +66,8 @@ assert.ok(source.includes("id: 'dsh-deepseek-themes'"), 'browser artifact id mus
 assert.ok(!/\b(?:document|window)\.__proto__\b/.test(source))
 assert.match(source, /\[class\*='folderActive'\]\s*\{\s*color: var\(--dsw-alias-label-tertiary\);/,
   'active workspace folders must share the neutral inactive-folder color in every theme')
+assert.match(source, /\[data-phase='active'\] \[class\*='composerSeat'\]\s*\{\s*background: linear-gradient\(/,
+  'DSH Classic must soften the active composer scrim over the lower-left glow')
 new vm.Script(source, { filename: 'client.js' })
 
 // --- Palettes ------------------------------------------------------------------------

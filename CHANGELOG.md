@@ -39,6 +39,12 @@ follows [Semantic Versioning](https://semver.org/).
   `label-tertiary` color. DSH's accent-colored active-folder rule is
   neutralized, so the active workspace no longer stands out as a different
   colored folder icon; buttons, links and other accents are untouched.
+- Softened DSH Classic's lower-left glow across the active-chat composer.
+  DSH's native composer scrim became opaque graphite in only 36px, which
+  visibly clipped the glow with a horizontal edge. The theme now replaces
+  that scrim with eased alpha stops over the full composer seat, so the
+  navy-to-graphite ramp remains continuous. Only the active-chat scrim in
+  DSH Classic changes; composer content and the other presets are untouched.
 - Zero-dependency build and verification scripts.
 
 ### Verified

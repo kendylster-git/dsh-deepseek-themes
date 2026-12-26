@@ -881,6 +881,22 @@ window.__ModuleLoader__.load({
         radial-gradient(38% 36% at 12% 102%, rgba(57, 119, 177, 0.22) 0%, rgba(32, 77, 119, 0.10) 46%, rgba(14, 19, 27, 0) 78%),
         linear-gradient(180deg, #0b1624 0%, #0e131b 52%, #0e131b 100%);
     }
+    /* DSH's active-chat composer seat fades to opaque graphite in just 36px,
+       clipping the lower-left glow with a visible horizontal edge. Let that
+       existing scrim fade across the whole seat instead, using eased alpha stops
+       so the underlying navy-to-graphite gradient remains continuous. */
+    html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='main'] [data-phase='active'] [class*='composerSeat'] {
+      background: linear-gradient(
+        180deg,
+        rgba(14, 19, 27, 0) 0%,
+        rgba(14, 20, 30, 0.06) 16%,
+        rgba(14, 22, 35, 0.22) 36%,
+        rgba(14, 23, 37, 0.46) 56%,
+        rgba(14, 22, 35, 0.70) 74%,
+        rgba(14, 20, 30, 0.88) 88%,
+        #0e131b 100%
+      );
+    }
     /* The painted conversation and sidebar roots are opaque in DSH's own CSS.
        Let the theme's region gradient show through those native layers. */
     html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='main'] [data-phase],

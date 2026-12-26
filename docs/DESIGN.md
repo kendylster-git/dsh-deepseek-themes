@@ -47,6 +47,19 @@ chrome and active sidebar fill. Platform Fog Blue keeps the split treatment
 described below and Web Blue & White keeps a pure white canvas with its top
 window bar and sidebar sharing the deeper gray chrome fill.
 
+### DSH Classic composer fade
+
+In an active conversation, DSH's native composer seat places a scrim over the
+canvas: `linear-gradient(180deg, transparent 0px, var(--dsw-alias-bg-base)
+36px)`. With the custom lower-left glow, that 36px opaque cutoff read as a hard
+horizontal line. Under the DSH Classic theme the plugin replaces only that
+active-chat scrim with an eased, multi-stop alpha gradient spanning the whole
+composer seat: transparent at its top, then gently increasing alpha through
+blue-tinted dark stops until graphite `#0E131B` at its bottom. The composer
+card, text, controls and the underlying radial glow are unchanged, and the
+override is scoped to `[data-dsh-dst-region='main'] [data-phase='active']
+[class*='composerSeat']`. Other phases and presets keep DSH's native scrim.
+
 ### Workspace folder glyphs
 
 DSH marks the active workspace row with a native `folderActive` class whose

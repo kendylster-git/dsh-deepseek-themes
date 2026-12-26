@@ -131,6 +131,14 @@ entry containing four selectable presets.
   preset's own tertiary token (Classic `#B8C8DA`, Cloud `#304D6A`, Web
   `#6B7280`, Platform sidebar `#97AEC5`), so no preset has a special accent
   folder icon for the active workspace.
+- Composer-fade pass: in a live active conversation under DSH Classic, the
+  lower-left glow now fades through sampled colors `#152F4D` → `#16304C` →
+  `#163049` → `#152A43` → `#122439` → `#101D2D` → `#0F151E` toward graphite
+  instead of reaching flat `#0e131b` within the native 36px scrim. A 258px
+  vertical sample showed no sharp step (largest one-pixel channel-sum change
+  was 7, versus the previous abrupt drop), confirming the horizontal cutoff
+  is gone. `scripts/verify.mjs` asserts the active composer scrim override is
+  present in the built client.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.
