@@ -47,6 +47,18 @@ chrome and active sidebar fill. Platform Fog Blue keeps the split treatment
 described below and Web Blue & White keeps a pure white canvas with its top
 window bar and sidebar sharing the deeper gray chrome fill.
 
+### Workspace folder glyphs
+
+DSH marks the active workspace row with a native `folderActive` class whose
+color is `--dsw-alias-state-business-primary`; inactive workspace folder
+glyphs use `--dsw-alias-label-tertiary`. That made the active folder blue and
+the folders underneath it gray. The plugin deliberately removes that visual
+difference in every preset: under `html[data-dsh-dst-theme]` any element whose
+class contains `folderActive` uses `var(--dsw-alias-label-tertiary)` instead.
+This is a color-only override; workspace selection, expansion, the session
+tree and keyboard focus remain native. It does not repurpose the accent token
+itself, so buttons, links and other DeepSeek Blue states keep their color.
+
 ## Mixed surfaces in Platform Fog Blue
 
 The Open Platform reference is a split composition. A single global token

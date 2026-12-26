@@ -122,6 +122,15 @@ entry containing four selectable presets.
   auxiliary pane and sidebar also render their intended gradients. All eight
   `screenshots.json` entries were checked; the Cloud chrome, Cloud rightbar
   and Web sidebar detail crops contain only generic blank-session chrome.
+- Workspace-folder pass: DSH's native `folderActive` accent rule is overridden
+  to `--dsw-alias-label-tertiary` for all presets by the shared themed
+  selector, and `scripts/verify.mjs` asserts that rule exists in `client.js`.
+  A live Windows Desktop capture after install shows the active workspace's
+  folder glyph on the gray Web Blue & White sidebar in the same neutral gray
+  as the inactive workspace folders below it. The same rule uses each
+  preset's own tertiary token (Classic `#B8C8DA`, Cloud `#304D6A`, Web
+  `#6B7280`, Platform sidebar `#97AEC5`), so no preset has a special accent
+  folder icon for the active workspace.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.

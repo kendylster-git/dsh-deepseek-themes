@@ -863,6 +863,14 @@ window.__ModuleLoader__.load({
       .dst-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
+    /* ---- Workspace folders: the active workspace gets no special icon color.
+       DSH marks its native folder glyph with a folderActive class and gives it
+       the accent token; every workspace folder uses the same neutral as the
+       inactive rows instead, in all four presets. ---- */
+    html[${DST_THEME_ATTR}] [class*='folderActive'] {
+      color: var(--dsw-alias-label-tertiary);
+    }
+
     /* ---- DSH Classic: the deep navy glow of the Harness hero over graphite ---- */
     html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='main'] {
       background-color: var(--dsw-alias-bg-base);

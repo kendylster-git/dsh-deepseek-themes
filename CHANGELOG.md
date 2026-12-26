@@ -35,6 +35,10 @@ follows [Semantic Versioning](https://semver.org/).
   gradient stress colors, deeper cloud chrome, active sidebar fill and gray
   Web chrome.
 - Original 256 px icon and real DSH screenshots for the marketplace listing.
+- All four presets now give every workspace folder glyph the same neutral
+  `label-tertiary` color. DSH's accent-colored active-folder rule is
+  neutralized, so the active workspace no longer stands out as a different
+  colored folder icon; buttons, links and other accents are untouched.
 - Zero-dependency build and verification scripts.
 
 ### Verified

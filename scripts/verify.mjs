@@ -64,6 +64,8 @@ for (const forbidden of ['fetch(', 'XMLHttpRequest', 'WebSocket', 'sendBeacon', 
 }
 assert.ok(source.includes("id: 'dsh-deepseek-themes'"), 'browser artifact id must equal the package name')
 assert.ok(!/\b(?:document|window)\.__proto__\b/.test(source))
+assert.match(source, /\[class\*='folderActive'\]\s*\{\s*color: var\(--dsw-alias-label-tertiary\);/,
+  'active workspace folders must share the neutral inactive-folder color in every theme')
 new vm.Script(source, { filename: 'client.js' })
 
 // --- Palettes ------------------------------------------------------------------------

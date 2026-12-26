@@ -24,6 +24,11 @@ overlays — not just the outer frame. Colors are picked for readable foreground
 and background pairs. Text, icons, controls, and status colors stay on DSH's
 native semantic tokens.
 
+In all four presets, workspace folder glyphs use one neutral color each:
+the active workspace does not get a special accent-colored folder icon. The
+expanded workspace tree and selected conversation still show where you are.
+Buttons, links, and other DeepSeek Blue accents are unchanged.
+
 ### Screenshots
 
 Captured from the running plugin on DSH 0.3.0-rc.5, Windows Desktop, in a
