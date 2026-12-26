@@ -21,7 +21,7 @@ roles. The base table is checked in as `src/base-tokens.json`; presets live in
 | --- | --- | --- |
 | `dsh-classic` | DeepSeek Harness marketing page | The dark hero's deep blue atmosphere (#23466F → #1B3658 → #14283F → #0E131B, with a lighter blue glow at the upper right), the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (#4d6bfe, #5686fe, #9ac2ff for dark-surface accent text). The static navy-to-graphite gradient covers the main canvas, with a second soft blue-gray glow rising from the lower-left (peak #1D4164, easing through #173452 and #112339 back to graphite). The sidebar has a shorter navy echo; the right dock pane uses the same dark gradient family. |
 | `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradients (white, #FDFEFF, #D2DFF1 and #B7C7E5, built from layered #A0C3F0/#92BBF1 radial washes), deep navy ink and the bright blue call to action. The main canvas keeps a bright white centre with blue cloud banks at the upper corners and a cool lower wash. Non-main chrome is deliberately deeper: window bar `#AAC9EE`; sidebar `#AAC9EE → #B8D2F0 → #C5DBF4` with a lighter top mist; right auxiliary sidebar `#B1CFEE → #BDD5F1 → #C8DDF4`. Sidebar active rows use `#96B9E5`. |
-| `web-blue-white` | DeepSeek Web / DeepSeek Logo Blue | Pure white canvas with deep navy text `#0F1B40` and blue-tinted white secondary surfaces. The top caption bar (`"应用 / 编辑"` plus the Windows minimize/maximize/close symbols) is **exactly `#4D6BFE`**, with white foreground and a darker-white-on-blue hover shade. The left sidebar fades `#E8F0FF → #D8E5FF → #B9CEFF → #9DB3FF`, the right auxiliary sidebar runs `#BFD1FF → #9DB3FF`, and active sidebar rows are `#7894FF`. Brand/logo/button/accent tokens also use `#4D6BFE`; readable text links use the deeper same-hue `#3451E8`. The in-app DeepSeek brand identity is recolored to `#4D6BFE` on the pale-blue top of the sidebar. |
+| `web-blue-white` | DeepSeek Web / DeepSeek Logo Blue | Pure white canvas with deep navy text `#0F1B40` and blue-tinted white secondary surfaces. The top caption bar (`"应用 / 编辑"` plus the Windows minimize/maximize/close symbols) is **exactly `#4D6BFE`**, while its labels and symbols deliberately retain the original deep navy (`#17264A` and `#0F1B40`). The left sidebar fades `#E8F0FF → #D8E5FF → #B9CEFF → #9DB3FF`, the right auxiliary sidebar runs `#BFD1FF → #9DB3FF`, and active sidebar rows are `#7894FF`. Brand/logo/button/accent tokens also use `#4D6BFE`; readable text links use the deeper same-hue `#3451E8`. The in-app DeepSeek brand identity is recolored to `#4D6BFE` on the pale-blue top of the sidebar. |
 | `platform-fog-blue` | DeepSeek Open Platform landing/login | The steel-blue fog and charcoal atmosphere of the platform's public identity, rebuilt as **one dark fog-blue system**. The window bar runs `#314F6B → #263F56 → #152B3E → #0E1620`; the sidebar runs `#2D4E6A → #223D55 → #162D41 → #101E2D → #0C1620`; the right auxiliary bar uses `#294861 → #1C354B → #101E2C`. The main canvas carries soft fog light: a steel-blue radial glow peaking near `#1F354B` over a blue-slate `#0E1620` ground. Cards `#18293A`, blue-slate layers and bright sky-blue accents complete the same palette in every panel. |
 
 The four names are labels for this plugin; they are not DeepSeek product or
@@ -46,19 +46,20 @@ verification checks those stress colors plus the Cloud chrome, the darker Web
 chrome and active sidebar fill, and the Platform fog surfaces and cards.
 
 For Web Blue & White, `--dsw-specific-sidebar-fill` is exact DeepSeek Logo
-Blue `#4D6BFE` at the document root. DSH's Windows menu is a
-`[data-windows-menu]` shadow host whose buttons inherit color tokens across
-the shadow boundary; the Web scope overrides those variables there to white
-labels, a darker blue hover surface and a white keyboard-focus outline. The
-native minimize/maximize/close symbols follow a hidden probe span that DSH
-appends to `body` with `--dsw-specific-sidebar-fill` and
-`--dsw-alias-label-primary`; a Web-only rule on that probe sets its color to
-white without changing the dark primary text in the white canvas. A scoped sidebar rule makes
-the inherited token transparent and paints the pale-to-deep logo-blue gradient
-itself; the right auxiliary pane hosts receive their matching blue gradient
-directly. Its main canvas stays pure white, while buttons, links, selection
-and the in-app brand identity use the DeepSeek Logo Blue family (`#4D6BFE`,
-with `#3451E8` for link text on white).
+Blue `#4D6BFE` at the document root. The foreground is deliberately left
+unoverridden so the original theme colors are restored: DSH's
+`[data-windows-menu]` shadow-host buttons take secondary navy `#17264A`
+(primary `#0F1B40` on hover/focus), and the native minimize/maximize/close
+symbols follow DSH's hidden probe using `--dsw-alias-label-primary` `#0F1B40`.
+A white-foreground variant was tried and then rolled back at user request.
+On exact `#4D6BFE` these restored navy colors measure 3.43:1 for menu labels
+and 3.88:1 for native symbols, below normal-text AA; this is an explicit
+visual preference rather than an accessibility claim. A scoped sidebar rule
+makes the inherited token transparent and paints the pale-to-deep logo-blue
+gradient itself; the right auxiliary pane hosts receive their matching blue
+gradient directly. Its main canvas stays pure white, while buttons, links,
+selection and the in-app brand identity use the DeepSeek Logo Blue family
+(`#4D6BFE`, with `#3451E8` for link text on white).
 
 ### DSH Classic composer fade
 

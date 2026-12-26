@@ -286,22 +286,13 @@ html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] {
 }
 
 /* ---- Web Blue & White: the DeepSeek logo-blue family on a white canvas.
-   The top caption bar is exactly logo blue #4D6BFE. DSH's Windows menu lives
-   in a [data-windows-menu] shadow host and its native caption symbols follow
-   the hidden --dsw-specific-sidebar-fill probe, so both are switched to white
-   for that bar. The sidebars fade from pale logo-blue to a richer periwinkle,
-   and the in-app DeepSeek wordmark uses saturated logo blue directly. ---- */
+   The top caption bar is exactly logo blue #4D6BFE. Its menu labels and native
+   caption symbols deliberately keep the theme's original deep-navy foreground
+   (chosen by the user after trying white); no topbar foreground override is
+   applied. The sidebars fade from pale logo-blue to a richer periwinkle, and
+   the in-app DeepSeek wordmark uses saturated logo blue directly. ---- */
 html[${DST_THEME_ATTR}='web-blue-white'] [class*='brandIdentity'] {
   color: #4d6bfe;
-}
-html[${DST_THEME_ATTR}='web-blue-white'] [data-windows-menu] {
-  --dsw-alias-label-primary: #ffffff;
-  --dsw-alias-label-secondary: #ffffff;
-  --dsw-alias-interactive-bg-hover: rgba(8, 20, 84, 0.24);
-  --dsw-alias-state-business-primary: #ffffff;
-}
-html[${DST_THEME_ATTR}='web-blue-white'] body > span[style*='--dsw-specific-sidebar-fill'] {
-  color: #ffffff !important;
 }
 html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='sidebar'] {
   --dsw-specific-sidebar-fill: transparent;

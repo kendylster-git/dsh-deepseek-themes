@@ -15,7 +15,7 @@ bundle; no dependencies, network requests, telemetry, or install scripts.
 | --- | --- | --- |
 | **DSH Classic** / DSH 经典 | [deepseek.com/harness](https://www.deepseek.com/harness/) | A deep-navy-to-graphite gradient across the top of the canvas, a softer blue-gray glow rising from the lower-left and easing gently beneath the active-chat composer, graphite surfaces and bubbles, near-white text, DeepSeek Blue actions. |
 | **Website Cloud White** / 官网云白 | [deepseek.com](https://www.deepseek.com/) | Layered white-to-pale-blue cloud gradients on the main canvas; deeper mist-blue chrome (#AAC9EE → #C5DBF4) on the top window bar and sidebar, and (#B1CFEE → #C8DDF4) on the right auxiliary sidebar; navy ink and blue actions. |
-| **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Pure white canvas with DeepSeek Logo Blue (#4D6BFE) brand/buttons/accents and deep navy ink. The top **应用／编辑** caption bar is exactly #4D6BFE with white labels and window symbols; sidebars fade #E8F0FF → #9DB3FF (active row #7894FF). |
+| **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Pure white canvas with DeepSeek Logo Blue (#4D6BFE) brand/buttons/accents and deep navy ink. The top **应用／编辑** caption bar is exactly #4D6BFE, with its original deep-navy menu labels (#17264A) and window symbols (#0F1B40); sidebars fade #E8F0FF → #9DB3FF (active row #7894FF). |
 | **Platform Fog Blue** / 开放平台雾蓝 | [platform.deepseek.com](https://platform.deepseek.com/) | One coherent dark fog-blue scheme: steel-blue-to-charcoal window bar and sidebar gradient, a blue-slate main canvas with soft fog light (#1F354B → #0E1620), matching dark cards, ice-blue text and sky-blue accents. |
 
 Each preset changes the whole interface, including the chat transcript,
@@ -53,7 +53,7 @@ captured from a blank session (only generic navigation and tool launchers are sh
 | --- | --- |
 | ![Website Cloud White top bar and sidebar](assets/screenshots/cloud-chrome.png) | ![Website Cloud White right auxiliary sidebar](assets/screenshots/cloud-rightbar.png) |
 
-Detail — **Web Blue & White** now paints the top caption bar in exact DeepSeek Logo Blue `#4D6BFE` with white labels and window controls, above its blue-gradient sidebar (generic navigation only; workspaces and sessions omitted):
+Detail — **Web Blue & White** now paints the top caption bar in exact DeepSeek Logo Blue `#4D6BFE`, keeping the original deep-navy labels and window controls, above its blue-gradient sidebar (generic navigation only; workspaces and sessions omitted):
 ![Web Blue & White top bar and sidebar detail](assets/screenshots/web-sidebar.png)
 
 ## Install

@@ -78,7 +78,16 @@ follows [Semantic Versioning](https://semver.org/).
   canvas and other three presets are unchanged. White on `#4D6BFE` is 4.33:1,
   so the verification records the UI-chrome threshold transparently and the
   change was checked live on DSH 0.3.0-rc.5, including switching to Classic
-  and back to confirm the white symbols and logo-blue bar restore correctly.
+  and back to confirm the symbols and logo-blue bar restore correctly. The
+  white-foreground half of this trial was superseded by the next entry.
+- Restored the Web Blue & White topbar text and window symbols to their
+  original deep navy at user request while keeping the bar itself exactly
+  `#4D6BFE`. The temporary `[data-windows-menu]` shadow-host color variables
+  and hidden native-symbol probe override were removed, so menu labels return
+  to `#17264A` and minimize/maximize/close return to `#0F1B40`. Live pixels
+  confirm both foreground colors and the unchanged logo-blue bar. The
+  tradeoff is documented honestly: 3.43:1 for labels and 3.88:1 for native
+  symbols on this background, below AA normal-text contrast.
 - Zero-dependency build and verification scripts.
 
 ### Verified

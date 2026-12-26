@@ -281,23 +281,21 @@ assert.ok(source.includes('background-image: linear-gradient(180deg, #e8f0ff 0%,
 assert.ok(source.includes("html[${DST_THEME_ATTR}='web-blue-white'] [class*='brandIdentity']"),
   'Web Blue & White must target the in-app DeepSeek brand identity for its logo-blue wordmark')
 assert.match(source, /\[class\*='brandIdentity'\]\s*\{\s*color: #4d6bfe;/, 'Web Blue & White wordmark must use #4D6BFE')
-assert.ok(source.includes("html[${DST_THEME_ATTR}='web-blue-white'] [data-windows-menu] {"),
-  'Web Blue & White must scope its white menu foreground to the Windows menubar shadow host')
-assert.match(source,
-  /\[data-windows-menu\]\s*\{\s*--dsw-alias-label-primary: #ffffff;\s*--dsw-alias-label-secondary: #ffffff;\s*--dsw-alias-interactive-bg-hover: rgba\(8, 20, 84, 0\.24\);\s*--dsw-alias-state-business-primary: #ffffff;/,
-  'Web Blue & White topbar menu, hover and focus colors must adapt to exact logo blue')
-assert.match(source,
-  /body > span\[style\*='--dsw-specific-sidebar-fill'\]\s*\{\s*color: #ffffff !important;/,
-  'Web Blue & White must make DS native caption symbols white through its hidden color probe')
-// Pure white on exact logo blue is 4.33:1. The caption labels are 14px UI chrome
-// and the native window symbols are large vector glyphs; both are deliberately
-// tested at the 3:1 non-text / large-text threshold rather than AA small text.
-flatContrast('#ffffff', web['--dsw-specific-sidebar-fill'], 3,
-  'web-blue-white white application/edit menu labels on exact #4d6bfe topbar')
-flatContrast('#ffffff', web['--dsw-specific-sidebar-fill'], 3,
-  'web-blue-white white minimize/maximize/close caption symbols on exact #4d6bfe topbar')
-flatContrast('#ffffff', web['--dsw-specific-sidebar-fill'], 3,
-  'web-blue-white white keyboard focus outline on exact #4d6bfe topbar')
+assert.ok(!source.includes("html[${DST_THEME_ATTR}='web-blue-white'] [data-windows-menu] {"),
+  'Web Blue & White must not recolor the Windows menu shadow host; its original navy labels are restored')
+assert.ok(!source.includes("body > span[style*='--dsw-specific-sidebar-fill']"),
+  'Web Blue & White must not override the hidden caption probe; native symbols return to their original navy')
+// The user chose the original deep-navy foreground even on the exact brand-blue
+// bar. These ratios are intentionally below normal-text AA 4.5:1; the three
+// chrome roles are recorded at the 3:1 UI threshold so regressions are caught.
+flatContrast(web['--dsw-alias-label-secondary'], web['--dsw-specific-sidebar-fill'], 3,
+  'web-blue-white original navy application/edit menu labels on exact #4d6bfe topbar')
+flatContrast(web['--dsw-alias-label-primary'], web['--dsw-specific-sidebar-fill'], 3,
+  'web-blue-white original navy minimize/maximize/close caption symbols on exact #4d6bfe topbar')
+flatContrast(web['--dsw-alias-label-primary'], web['--dsw-specific-sidebar-fill'], 3,
+  'web-blue-white original navy hovered/focused menu label tone on exact #4d6bfe topbar')
+assert.equal(web['--dsw-alias-label-primary'], '#0f1b40', 'Web topbar native caption symbols restore original navy')
+assert.equal(web['--dsw-alias-label-secondary'], '#17264a', 'Web topbar menu labels restore original navy')
 for (const [role, token] of [
   ['primary', '--dsw-alias-label-primary'],
   ['secondary', '--dsw-alias-label-secondary'],

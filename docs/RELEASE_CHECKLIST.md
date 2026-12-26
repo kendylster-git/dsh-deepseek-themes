@@ -170,19 +170,20 @@ entry containing four selectable presets.
   exactly `#4D6BFE`. With the right auxiliary sidebar open it renders
   `#B9CCFF → #9DB3FF` behind the white tool cards. At that stage caption and
   rounded-corner frame agreed at `#718BFF`.
-- Final exact-logo-blue topbar pass: the Web Blue & White
-  `--dsw-specific-sidebar-fill` is now exactly `#4D6BFE`, so the whole top
+- Exact-logo-blue topbar pass: the Web Blue & White
+  `--dsw-specific-sidebar-fill` is exactly `#4D6BFE`, so the whole top
   caption bar and rounded-corner frame sample `#4D6BFE` (RGB 77,107,254) in
-  the live window. The 14px application/edit labels and all three native
-  window symbols are white. Rolling from Web to DSH Classic restored the
-  Classic `#101721` bar with light symbols; switching back restored the exact
-  logo-blue bar and white symbols. The main canvas stayed `#FFFFFF` and the
-  sidebars stayed their blue gradients. `scripts/verify.mjs` checks the
-  logo-blue brand/button/accent tokens, the topbar token, the shadow-host
-  white menu/hover/focus variables, the hidden native-symbol probe override,
-  brand identity and chrome colors. Its 99 checks include the white chrome on
-  `#4D6BFE` at 4.33:1, recorded at the large/UI-chrome threshold of 3:1
-  because it is slightly below the 4.5:1 normal-text AA line.
+  the live window. The main canvas stayed `#FFFFFF` and the sidebars stayed
+  their blue gradients. A first try made the 14px application/edit labels and
+  native window symbols white (4.33:1); the user then asked to restore their
+  original colors. The final build removes the `[data-windows-menu]` shadow
+  variable overrides and hidden probe rule. Live capture confirms menu label
+  pixels return to `#17264A` and minimize/maximize/close pixels to `#0F1B40`
+  while the bar remains exact `#4D6BFE`. `scripts/verify.mjs` checks the
+  logo-blue brand/button/accent tokens, topbar token, absence of the white
+  overrides, original navy token values, brand identity and chrome colors.
+  All 99 checks pass; the restored navy chrome is measured at 3.43:1 for menu
+  labels and 3.88:1 for native symbols, below normal-text AA by user choice.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.

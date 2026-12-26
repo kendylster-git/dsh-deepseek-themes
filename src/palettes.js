@@ -217,10 +217,11 @@ const WEBSITE_CLOUD_WHITE_OVERRIDES = {
 /*
  * 3. Web Blue & White — the DeepSeek logo-blue family on a white canvas.
  *    Brand blue #4D6BFE is used for the logo, buttons, accents and the whole
- *    top caption bar (with white menu text/window symbols). The sidebars use
- *    periwinkle-blue tints, fading from a pale blue-white to #9DB3FF, while
- *    main surfaces stay white or blue-white. Text is deep navy rather than
- *    neutral gray so it sits naturally on the lighter blue surfaces.
+ *    top caption bar. The bar keeps the theme's original deep-navy menu text
+ *    and window symbols (#17264A / #0F1B40), restored by user preference after
+ *    a white-foreground trial. The sidebars use periwinkle-blue tints, fading
+ *    from a pale blue-white to #9DB3FF, while main surfaces stay white or
+ *    blue-white. Text is deep navy rather than neutral gray.
  */
 const WEB_BLUE_WHITE_OVERRIDES = {
   '--dsw-alias-bg-base': '#ffffff',
