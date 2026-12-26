@@ -10,8 +10,8 @@
 
 | 主题 | 参考页面 | 风格 |
 | --- | --- | --- |
-| **DSH 经典** | [deepseek.com/harness](https://www.deepseek.com/harness/) | 明显的深蓝到石墨渐变氛围，石墨色面板与气泡、近白文字、DeepSeek 蓝操作色。 |
-| **官网云白** | [deepseek.com](https://www.deepseek.com/) | 主区与侧栏都有白到淡蓝的层叠云雾渐变、深海军蓝文字、蓝色按钮与选中态。 |
+| **DSH 经典** | [deepseek.com/harness](https://www.deepseek.com/harness/) | 主画布上方是明显的深蓝到石墨渐变，左下角另有一片向上的蓝灰柔光；石墨色面板与气泡、近白文字、DeepSeek 蓝操作色。 |
+| **官网云白** | [deepseek.com](https://www.deepseek.com/) | 主画布保留白到淡蓝的层叠云雾渐变；顶部窗口栏和左侧栏加深为雾蓝（#AAC9EE → #C5DBF4），右侧辅助栏为（#B1CFEE → #C8DDF4）；深海军蓝文字与蓝色操作色。 |
 | **网页版蓝白** | [chat.deepseek.com](https://chat.deepseek.com/) · [API 文档](https://api-docs.deepseek.com/zh-cn/) | 干净的纯白主区；顶部窗口栏与左侧栏统一为加深的中性灰（#DCE4EC）；DeepSeek 蓝主操作。 |
 | **开放平台雾蓝** | [platform.deepseek.com](https://platform.deepseek.com/) | 标题栏与左右侧栏是雾蓝到炭黑的渐变；主内容白底黑字；墨黑主按钮、亮蓝强调。 |
 
@@ -19,13 +19,19 @@
 
 ### 真实截图
 
-以下截图取自运行中的插件（DSH 0.3.0-rc.5，Windows 桌面版，干净的空白新会话）。为保护隐私，只保留主内容区域，没有公开个人侧栏内容。
+以下截图取自运行中的插件（DSH 0.3.0-rc.5，Windows 桌面版，干净的空白新会话）。四套主题图只保留主画布；附加的外框细节图只使用通用导航或工具入口，不包含个人侧栏、工作区或会话内容。
 
 | DSH 经典 | 官网云白 |
 | --- | --- |
 | ![DSH 经典](assets/screenshots/dsh-classic.png) | ![官网云白](assets/screenshots/website-cloud-white.png) |
 | **网页版蓝白** | **开放平台雾蓝** |
 | ![网页版蓝白](assets/screenshots/web-blue-white.png) | ![开放平台雾蓝](assets/screenshots/platform-fog-blue.png) |
+
+细节图：**官网云白**加深后的非主内容区外框（空白会话，只显示通用导航与工具入口）：
+
+| 顶部窗口栏与左侧栏 | 右侧辅助栏 |
+| --- | --- |
+| ![官网云白顶部栏与左侧栏](assets/screenshots/cloud-chrome.png) | ![官网云白右侧辅助栏](assets/screenshots/cloud-rightbar.png) |
 
 细节图：**网页版蓝白**统一加深的顶部栏与中性灰侧栏（只保留通用导航，没有工作区和会话内容）：
 ![网页版蓝白顶部栏与侧栏细节](assets/screenshots/web-sidebar.png)

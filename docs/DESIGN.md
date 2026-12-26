@@ -19,8 +19,8 @@ roles. The base table is checked in as `src/base-tokens.json`; presets live in
 
 | Preset | Source | What was taken |
 | --- | --- | --- |
-| `dsh-classic` | DeepSeek Harness marketing page | The dark hero's deep blue atmosphere (#23466F → #1B3658 → #14283F → #0E131B, with a lighter blue glow at the upper right), the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (#4d6bfe, #5686fe, #7aaaFF for dark-surface accent text). The static navy-to-graphite gradient covers the main canvas, with a shorter echo on the sidebars. |
-| `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradients (white, #FDFEFF, #D2DFF1 and #B7C7E5, built from layered #A0C3F0/#92BBF1 radial washes), deep navy ink and the bright blue call to action. The main canvas keeps a white centre with blue cloud banks at the upper corners and a cool lower wash; both sidebars carry their own softer cloud gradients. |
+| `dsh-classic` | DeepSeek Harness marketing page | The dark hero's deep blue atmosphere (#23466F → #1B3658 → #14283F → #0E131B, with a lighter blue glow at the upper right), the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (#4d6bfe, #5686fe, #9ac2ff for dark-surface accent text). The static navy-to-graphite gradient covers the main canvas, with a second soft blue-gray glow rising from the lower-left (peak #1D4164, easing through #173452 and #112339 back to graphite). The sidebar has a shorter navy echo; the right dock pane uses the same dark gradient family. |
+| `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradients (white, #FDFEFF, #D2DFF1 and #B7C7E5, built from layered #A0C3F0/#92BBF1 radial washes), deep navy ink and the bright blue call to action. The main canvas keeps a bright white centre with blue cloud banks at the upper corners and a cool lower wash. Non-main chrome is deliberately deeper: window bar `#AAC9EE`; sidebar `#AAC9EE → #B8D2F0 → #C5DBF4` with a lighter top mist; right auxiliary sidebar `#B1CFEE → #BDD5F1 → #C8DDF4`. Sidebar active rows use `#96B9E5`. |
 | `web-blue-white` | DeepSeek Web login and API docs | Pure white canvas, neutral light-gray separators, original blue action pill (#3964FE, #4D6BFE), dark neutral ink. Flatter than Cloud White: no main-canvas gradient. Per the requested revision, its top window bar and sidebar share a deeper neutral gray #DCE4EC through the same `--dsw-specific-sidebar-fill` token. The white canvas and blue actions stay unchanged. |
 | `platform-fog-blue` | DeepSeek Open Platform landing/login | The steel-blue-to-charcoal left mist field (`#668BB5 → #506270 → #273955 → #111315`), the bright blue banner (`#3B82F6`, `#7EACF9`) and the right-hand white surface with ink-black primary action. |
 
@@ -33,15 +33,19 @@ the chosen surfaces.
 The first two references are atmospheric rather than flat. Their gradients are
 static CSS `background-image` layers on the marked main/sidebar containers,
 layered over ordinary semantic token colors. DSH 0.3.0-rc.5 paints an opaque
-conversation root and sidebar root over those wrappers, so the presets make
-those two native inner roots transparent and let the region gradient show
-through; bubbles, cards, controls and text remain on the semantic tokens.
-Link and muted-text tokens were also deepened/brightened for the strongest
-gradient tone, and verification checks those flat stress colors. The tokens
-keep text, cards, bubbles and controls readable; the gradient supplies the
-character of each page. Platform Fog Blue keeps the split treatment described
-below and Web Blue & White keeps a pure white canvas with its top window bar
-and sidebar sharing the deeper gray chrome fill.
+conversation root and sidebar root over those wrappers. The presets make the
+native conversation root transparent; inside the sidebar column they set the
+inherited `--dsw-specific-sidebar-fill` to transparent so the native sidebar
+root reveals the theme gradient. The right auxiliary sidebar is a Dockkit pane
+whose docked `[data-dockkit-column][data-dockkit-content]` sections normally
+paint `--dsw-alias-bg-base`; those pane hosts receive the same gradient
+directly, while floating panes keep their native raised-surface styling.
+Bubbles, cards, controls and text remain on the semantic tokens. Link and
+muted-text tokens were also deepened/brightened for the strongest gradient
+tone, and verification checks those flat stress colors plus the deeper cloud
+chrome and active sidebar fill. Platform Fog Blue keeps the split treatment
+described below and Web Blue & White keeps a pure white canvas with its top
+window bar and sidebar sharing the deeper gray chrome fill.
 
 ## Mixed surfaces in Platform Fog Blue
 

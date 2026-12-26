@@ -209,6 +209,8 @@ html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='main'] {
   background-image:
     radial-gradient(120% 82% at 52% -8%, #23466f 0%, #1b3658 20%, #14283f 38%, #0e1b2b 56%, rgba(14, 19, 27, 0) 80%),
     radial-gradient(54% 48% at 94% 12%, rgba(38, 80, 128, 0.58) 0%, rgba(20, 46, 76, 0.22) 44%, rgba(14, 19, 27, 0) 78%),
+    radial-gradient(70% 74% at 6% 106%, #1d4164 0%, #173452 26%, #112339 48%, rgba(14, 19, 27, 0) 76%),
+    radial-gradient(38% 36% at 12% 102%, rgba(57, 119, 177, 0.22) 0%, rgba(32, 77, 119, 0.10) 46%, rgba(14, 19, 27, 0) 78%),
     linear-gradient(180deg, #0b1624 0%, #0e131b 52%, #0e131b 100%);
 }
 /* The painted conversation and sidebar roots are opaque in DSH's own CSS.
@@ -218,8 +220,16 @@ html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='sidebar'] > *,
 html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='rightbar'] > * {
   background: transparent;
 }
+html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-column][data-dockkit-content],
+html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-empty] {
+  background-color: #0e131b;
+  background-image: linear-gradient(180deg, #11243b 0%, #0f1c2d 30%, #0e131b 62%, #0e131b 100%);
+}
 html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='sidebar'] {
-  background-color: var(--dsw-specific-sidebar-fill);
+  /* The native sidebar root paints --dsw-specific-sidebar-fill over its column.
+     Making the inherited token transparent inside the column reveals this gradient. */
+  --dsw-specific-sidebar-fill: transparent;
+  background-color: #101721;
   background-image: linear-gradient(180deg, #112743 0%, #0f1f32 27%, #101721 58%, #101721 100%);
 }
 html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='rightbar'] {
@@ -241,17 +251,25 @@ html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='sidebar'] > *
 html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] > * {
   background: transparent;
 }
-html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='sidebar'] {
-  background-color: var(--dsw-specific-sidebar-fill);
+html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-column][data-dockkit-content],
+html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-empty] {
+  background-color: #b1cfee;
   background-image:
-    radial-gradient(130% 30% at 50% 0%, rgba(160, 197, 243, 0.78) 0%, rgba(201, 224, 252, 0.36) 52%, rgba(233, 243, 255, 0) 84%),
-    linear-gradient(180deg, #e7f1ff 0%, #eef6ff 44%, #e3efff 100%);
+    radial-gradient(124% 32% at 50% 0%, rgba(228, 241, 255, 0.34) 0%, rgba(208, 228, 250, 0.15) 52%, rgba(190, 216, 246, 0) 82%),
+    linear-gradient(180deg, #b1cfee 0%, #bdd5f1 48%, #c8ddf4 100%);
+}
+html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='sidebar'] {
+  --dsw-specific-sidebar-fill: transparent;
+  background-color: #aac9ee;
+  background-image:
+    radial-gradient(132% 30% at 50% 0%, rgba(230, 242, 255, 0.42) 0%, rgba(209, 229, 251, 0.18) 52%, rgba(193, 216, 245, 0) 84%),
+    linear-gradient(180deg, #aac9ee 0%, #b8d2f0 46%, #c5dbf4 100%);
 }
 html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] {
-  background-color: #eff7ff;
+  background-color: #b1cfee;
   background-image:
-    radial-gradient(120% 32% at 50% 0%, rgba(174, 207, 247, 0.62) 0%, rgba(210, 230, 253, 0.30) 52%, rgba(241, 248, 255, 0) 82%),
-    linear-gradient(180deg, #e9f3ff 0%, #f1f8ff 48%, #e6f1ff 100%);
+    radial-gradient(124% 32% at 50% 0%, rgba(228, 241, 255, 0.34) 0%, rgba(208, 228, 250, 0.15) 52%, rgba(190, 216, 246, 0) 82%),
+    linear-gradient(180deg, #b1cfee 0%, #bdd5f1 48%, #c8ddf4 100%);
 }
 
 /* ---- Platform Fog Blue: dark steel-blue chrome, light task column ---- */

@@ -212,6 +212,24 @@ for (const [role, token] of [
 ]) {
   flatContrast(cloud[token], '#a3ccf5', 4.5, `website-cloud-white on #a3ccf5 cloud / ${role}`)
 }
+assert.equal(cloud['--dsw-specific-sidebar-fill'], '#aac9ee',
+  'Website Cloud White chrome must use the deeper cloud-blue fill')
+assert.equal(cloud['--dsw-specific-sidebar-nav-item-active'], '#96b9e5',
+  'Website Cloud White sidebar active fill must be deepened with the chrome')
+for (const [role, token] of [
+  ['primary', '--dsw-alias-label-primary'],
+  ['secondary', '--dsw-alias-label-secondary'],
+  ['tertiary', '--dsw-alias-label-tertiary'],
+  ['caption', '--dsw-alias-label-caption'],
+  ['link', '--dsw-alias-link'],
+  ['menu icon', '--dsw-alias-menu-icon'],
+]) {
+  flatContrast(cloud[token], '#aac9ee', 4.5, `website-cloud-white on #aac9ee deeper chrome / ${role}`)
+}
+flatContrast(cloud['--dsw-alias-label-primary'], '#96b9e5', 4.5,
+  'website-cloud-white primary text on active sidebar item')
+flatContrast(cloud['--dsw-alias-label-secondary'], '#96b9e5', 4.5,
+  'website-cloud-white secondary text on active sidebar item')
 assert.equal(tokenTable('web-blue-white')['--dsw-specific-sidebar-fill'], '#dce4ec',
   'Web Blue & White top bar and sidebar must share the deeper gray chrome fill')
 flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-secondary'], '#dce4ec', 4.5,

@@ -23,9 +23,17 @@ follows [Semantic Versioning](https://semver.org/).
   sidebars. Web Blue & White keeps its flat white canvas and uses one deeper
   neutral gray (#DCE4EC) for both the top window bar and the sidebar.
   Platform Fog Blue is unchanged. Link/accent and muted text colors were
-  rebalanced for the brighter gradient tones; 67 contrast checks now cover
-  the gradient stress colors and the deeper gray chrome as well as the
-  normal token surfaces.
+  rebalanced for the brighter gradient tones.
+- Final chrome pass for the requested look: Website Cloud White now uses a
+  much deeper mist-blue gradient for the top window bar, left sidebar and
+  right auxiliary sidebar (#AAC9EE to #C8DDF4 family, active sidebar row
+  #96B9E5) while the bright main canvas stays unchanged. DSH Classic adds a
+  soft blue-gray radial glow rising from the lower-left of the main canvas,
+  balancing the existing navy glow above. Native opaque sidebar and Dockkit
+  rightbar layers are made transparent or gradient-painted so both effects
+  actually render. Verification now runs 75 contrast checks covering the
+  gradient stress colors, deeper cloud chrome, active sidebar fill and gray
+  Web chrome.
 - Original 256 px icon and real DSH screenshots for the marketplace listing.
 - Zero-dependency build and verification scripts.
 

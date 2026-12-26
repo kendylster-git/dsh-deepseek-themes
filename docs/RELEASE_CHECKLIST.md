@@ -90,9 +90,10 @@ entry containing four selectable presets.
 
 - `node scripts/build.mjs` rebuilds the checked-in `client.js`.
 - `node scripts/verify.mjs` passes (149 tokens × 4 themes, contrast, metadata,
-  icon, screenshot list and hygiene). The final candidate runs 67 contrast
+  icon, screenshot list and hygiene). The final candidate runs 75 contrast
   checks, including the brightest gradient tones used by DSH Classic and
-  Website Cloud White and the darker gray Web sidebar.
+  Website Cloud White, the deeper Cloud chrome and active sidebar fill, and
+  the darker gray Web chrome.
 - Live run on DSH 0.3.0-rc.5: selected each preset, reloaded and confirmed the
   saved preset returned; disabled and re-enabled the bundle and confirmed the
   stored non-default preset (Platform Fog Blue) came back; restored native
@@ -110,6 +111,17 @@ entry containing four selectable presets.
   Platform Fog Blue was checked again against its existing main-only capture.
   The refreshed screenshots come from a real blank new session; the sidebar
   detail crop contains only generic navigation and no personal content.
+- Final chrome pass on DSH 0.3.0-rc.5: Website Cloud White's window bar
+  samples `#aac9ee`; its left sidebar renders the visible mist-blue ramp
+  `#b6d1f1` at the top to `#c3daf3` near the bottom, and an opened right
+  auxiliary sidebar renders its own `#b7d2ef` to `#c7dcf4` gradient with
+  white tool cards. The main canvas stayed on the original bright cloud
+  gradient. DSH Classic now visibly lifts the lower-left of the main canvas
+  from graphite to sampled blue-gray tones including `#16324f` around the
+  lower-left, while the top glow still peaks near `#1f3d63`; the right
+  auxiliary pane and sidebar also render their intended gradients. All eight
+  `screenshots.json` entries were checked; the Cloud chrome, Cloud rightbar
+  and Web sidebar detail crops contain only generic blank-session chrome.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.
