@@ -18,23 +18,13 @@ function dstBuildPalettes() {
   return THEMES.map((preset) => ({
     ...preset,
     tokens: Object.assign({}, BASE_TOKEN_DATA[preset.base], preset.overrides),
-    mainTokens: preset.mainOverrides
-      ? Object.assign({}, BASE_TOKEN_DATA.light, preset.mainOverrides)
-      : null,
     themeId: `${THEME_ID_PREFIX}${preset.id}`,
   }))
 }
 
 const DST_PALETTES = dstBuildPalettes()
 
-function dstStyleDeclarations(tokens) {
-  return Object.keys(tokens).sort()
-    .map((name) => `  ${name}: ${tokens[name]};`)
-    .join('\n')
-}
-
 function dstBuildStyleText() {
-  const platform = DST_PALETTES.find((preset) => preset.id === 'platform-fog-blue')
   return `
 /* ---- settings row: follows the active DSH theme tokens ---- */
 .dst-row {
@@ -120,15 +110,6 @@ function dstBuildStyleText() {
   top: 16px;
   width: 21%;
   opacity: 0.36;
-}
-.dst-preview__page {
-  position: absolute;
-  right: 6px;
-  top: 6px;
-  bottom: 6px;
-  width: 34%;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
 }
 .dst-preview__chip {
   position: absolute;
@@ -296,27 +277,54 @@ html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] {
     linear-gradient(180deg, #b1cfee 0%, #bdd5f1 48%, #c8ddf4 100%);
 }
 
-/* ---- Platform Fog Blue: dark steel-blue chrome, light task column ---- */
+/* ---- Web Blue & White: a darker slate-gray frame; the window bar is a step
+   deeper than the left and right auxiliary sidebars. The white canvas and blue
+   actions remain unchanged. ---- */
+html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='sidebar'] {
+  --dsw-specific-sidebar-fill: #b8c5d3;
+  background-color: #b8c5d3;
+}
+html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] {
+  background-color: #b8c5d3;
+}
+html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-column][data-dockkit-content],
+html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-empty] {
+  background-color: #b8c5d3;
+}
+
+/* ---- Platform Fog Blue: one dark fog-blue system across canvas and chrome ---- */
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}] {
-  background-color: #111315;
-  background-image: linear-gradient(155deg, #668bb5 0%, #506270 26%, #2b3a49 55%, #111315 100%);
+  background-color: #0e1620;
+  background-image: linear-gradient(155deg, #416785 0%, #2d4e6a 24%, #1c3044 55%, #0e1620 100%);
 }
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}]::before {
-  background: linear-gradient(90deg, #668bb5 0%, #3d566c 48%, #111315 100%);
+  background: linear-gradient(90deg, #314f6b 0%, #263f56 42%, #152b3e 72%, #0e1620 100%);
 }
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='sidebar'] {
-  background-color: #273955;
-  background-image: linear-gradient(162deg, #668bb5 0%, #506270 34%, #273955 68%, #111315 100%);
+  --dsw-specific-sidebar-fill: transparent;
+  background-color: #152533;
+  background-image: linear-gradient(166deg, #2d4e6a 0%, #223d55 28%, #162d41 58%, #101e2d 82%, #0c1620 100%);
   border-right-color: rgba(190, 220, 255, 0.14);
 }
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='rightbar'] {
-  background-color: #1b2a37;
-  background-image: linear-gradient(160deg, #506270 0%, #273955 46%, #111315 100%);
+  background-color: #142333;
+  background-image: linear-gradient(160deg, #294861 0%, #1c354b 44%, #101e2c 100%);
   border-left-color: rgba(190, 220, 255, 0.12);
 }
+html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-column][data-dockkit-content],
+html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-empty] {
+  background-color: #142333;
+  background-image: linear-gradient(160deg, #294861 0%, #1c354b 44%, #101e2c 100%);
+}
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='main'] {
-  color-scheme: light;
-${platform.mainTokens ? dstStyleDeclarations(platform.mainTokens) : ''}
+  background-color: var(--dsw-alias-bg-base);
+  background-image:
+    radial-gradient(92% 60% at 14% -10%, rgba(102, 139, 181, 0.30) 0%, rgba(54, 87, 112, 0.16) 38%, rgba(14, 22, 32, 0) 74%),
+    radial-gradient(56% 48% at 100% 110%, rgba(46, 97, 137, 0.24) 0%, rgba(24, 52, 73, 0.10) 48%, rgba(14, 22, 32, 0) 78%),
+    linear-gradient(158deg, #122436 0%, #101e2d 36%, #0e1620 72%, #0c141d 100%);
+}
+html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='main'] [data-phase] {
+  background: transparent;
 }
 `
 }

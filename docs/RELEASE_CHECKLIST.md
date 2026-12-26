@@ -90,10 +90,10 @@ entry containing four selectable presets.
 
 - `node scripts/build.mjs` rebuilds the checked-in `client.js`.
 - `node scripts/verify.mjs` passes (149 tokens × 4 themes, contrast, metadata,
-  icon, screenshot list and hygiene). The final candidate runs 75 contrast
-  checks, including the brightest gradient tones used by DSH Classic and
-  Website Cloud White, the deeper Cloud chrome and active sidebar fill, and
-  the darker gray Web chrome.
+  icon, screenshot list and hygiene). The final candidate runs 100 contrast
+  checks, including the brightest gradient tones used by DSH Classic,
+  Website Cloud White and Platform Fog Blue, the deeper Cloud chrome and
+  active sidebar fill, the darker Web chrome, and Platform plugin-card text.
 - Live run on DSH 0.3.0-rc.5: selected each preset, reloaded and confirmed the
   saved preset returned; disabled and re-enabled the bundle and confirmed the
   stored non-default preset (Platform Fog Blue) came back; restored native
@@ -106,11 +106,10 @@ entry containing four selectable presets.
   sampled DSH Classic background tones run from deep blue `#1f3d63` near the
   top centre down to graphite `#0e131b`; sampled Website Cloud White runs from
   `#b0cdf3` pale-blue cloud to white. Web Blue & White still has a `#ffffff`
-  main canvas; its top window bar and sidebar share `#dce4ec` after the
-  final chrome adjustment.
-  Platform Fog Blue was checked again against its existing main-only capture.
-  The refreshed screenshots come from a real blank new session; the sidebar
-  detail crop contains only generic navigation and no personal content.
+  main canvas. Platform Fog Blue was later rebuilt as a single dark scheme.
+  Chat screenshots come from a real blank new session; chrome detail crops
+  contain only generic navigation and no personal content, and the Platform
+  Fog Blue gallery image is the public DSH-market page.
 - Final chrome pass on DSH 0.3.0-rc.5: Website Cloud White's window bar
   samples `#aac9ee`; its left sidebar renders the visible mist-blue ramp
   `#b6d1f1` at the top to `#c3daf3` near the bottom, and an opened right
@@ -120,8 +119,8 @@ entry containing four selectable presets.
   from graphite to sampled blue-gray tones including `#16324f` around the
   lower-left, while the top glow still peaks near `#1f3d63`; the right
   auxiliary pane and sidebar also render their intended gradients. All eight
-  `screenshots.json` entries were checked; the Cloud chrome, Cloud rightbar
-  and Web sidebar detail crops contain only generic blank-session chrome.
+  `screenshots.json` entries were checked; the Cloud chrome and rightbar and
+  the Web sidebar detail crops contain only generic blank-session chrome.
 - Workspace-folder pass: DSH's native `folderActive` accent rule is overridden
   to `--dsw-alias-label-tertiary` for all presets by the shared themed
   selector, and `scripts/verify.mjs` asserts that rule exists in `client.js`.
@@ -129,7 +128,7 @@ entry containing four selectable presets.
   folder glyph on the gray Web Blue & White sidebar in the same neutral gray
   as the inactive workspace folders below it. The same rule uses each
   preset's own tertiary token (Classic `#B8C8DA`, Cloud `#304D6A`, Web
-  `#6B7280`, Platform sidebar `#97AEC5`), so no preset has a special accent
+  `#2F3E50`, Platform `#B1C6DB`), so no preset has a special accent
   folder icon for the active workspace.
 - Composer-fade pass: in a live active conversation under DSH Classic, the
   lower-left glow now fades through sampled colors `#152F4D` → `#16304C` →
@@ -139,6 +138,20 @@ entry containing four selectable presets.
   was 7, versus the previous abrupt drop), confirming the horizontal cutoff
   is gone. `scripts/verify.mjs` asserts the active composer scrim override is
   present in the built client.
+- Final market-readability pass: Platform Fog Blue no longer scopes a light
+  token map onto the main column. The whole document uses the dark blue-slate
+  palette, so DSH-market plugin cards and header share one scheme. A live
+  DSH-market capture under the new theme showed light plugin names; measured
+  token contrast is 13.89:1 for `label-primary` on `card-fill` and 10.10:1
+  for secondary card copy. Sampled gradient colors include window bar
+  `#314F6A`, sidebar `#223D55` → `#162D41` → `#0F1C29`, main glow `#1F354B`,
+  and card `#1C2F42`. On Web Blue & White the live window sampled `#98AABF`
+  for the window bar, `#B8C5D3` for the sidebar and `#FFFFFF` for the canvas;
+  the darker chrome, active items and muted text were checked at 100 tests.
+  The checked-in `platform-fog-blue.png` and `settings-row.png` were refreshed
+  from this final build; the Platform gallery image is the live DSH-market
+  page cropped to its main content (no personal sidebar). It shows the same
+  readable cards that prompted the redesign.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.

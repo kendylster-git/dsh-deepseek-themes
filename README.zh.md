@@ -12,8 +12,8 @@
 | --- | --- | --- |
 | **DSH 经典** | [deepseek.com/harness](https://www.deepseek.com/harness/) | 主画布上方是明显的深蓝到石墨渐变，左下角另有一片向上的蓝灰柔光，并在正在对话的输入栏后缓慢渐隐到暗底；石墨色面板与气泡、近白文字、DeepSeek 蓝操作色。 |
 | **官网云白** | [deepseek.com](https://www.deepseek.com/) | 主画布保留白到淡蓝的层叠云雾渐变；顶部窗口栏和左侧栏加深为雾蓝（#AAC9EE → #C5DBF4），右侧辅助栏为（#B1CFEE → #C8DDF4）；深海军蓝文字与蓝色操作色。 |
-| **网页版蓝白** | [chat.deepseek.com](https://chat.deepseek.com/) · [API 文档](https://api-docs.deepseek.com/zh-cn/) | 干净的纯白主区；顶部窗口栏与左侧栏统一为加深的中性灰（#DCE4EC）；DeepSeek 蓝主操作。 |
-| **开放平台雾蓝** | [platform.deepseek.com](https://platform.deepseek.com/) | 标题栏与左右侧栏是雾蓝到炭黑的渐变；主内容白底黑字；墨黑主按钮、亮蓝强调。 |
+| **网页版蓝白** | [chat.deepseek.com](https://chat.deepseek.com/) · [API 文档](https://api-docs.deepseek.com/zh-cn/) | 干净的纯白主区；顶部窗口栏为更深的蓝灰（#98AABF），左右侧栏为更深的冷灰蓝（#B8C5D3，选中项 #A4B8CE）；DeepSeek 蓝主操作。 |
+| **开放平台雾蓝** | [platform.deepseek.com](https://platform.deepseek.com/) | 统一的深雾蓝方案：顶部窗口栏与侧栏是钢蓝到炭黑的雾光渐变，主画布是带柔和雾蓝光的蓝灰底（#1F354B → #0E1620），卡片同样用深蓝灰，配冰蓝文字与天蓝强调色。 |
 
 每套预设都改**整个界面**：聊天正文、消息气泡、输入框、工具卡、代码块、Markdown、菜单和弹层都会跟随，而不只是外框。配色按可读的明暗搭配选取；文字、图标、控件和状态色仍然走 DSH 原生的语义 token。
 
@@ -21,13 +21,13 @@
 
 ### 真实截图
 
-以下截图取自运行中的插件（DSH 0.3.0-rc.5，Windows 桌面版，干净的空白新会话）。四套主题图只保留主画布；附加的外框细节图只使用通用导航或工具入口，不包含个人侧栏、工作区或会话内容。
+以下截图取自运行中的插件（DSH 0.3.0-rc.5，Windows 桌面版）。聊天界面用干净的空白新会话，并排除个人侧栏；开放平台雾蓝展示的是公开的 DSH-market 页面，用来呈现统一的深色卡片与清晰的插件名称。
 
 | DSH 经典 | 官网云白 |
 | --- | --- |
 | ![DSH 经典](assets/screenshots/dsh-classic.png) | ![官网云白](assets/screenshots/website-cloud-white.png) |
 | **网页版蓝白** | **开放平台雾蓝** |
-| ![网页版蓝白](assets/screenshots/web-blue-white.png) | ![开放平台雾蓝](assets/screenshots/platform-fog-blue.png) |
+| ![网页版蓝白](assets/screenshots/web-blue-white.png) | ![开放平台雾蓝下的 DSH-market](assets/screenshots/platform-fog-blue.png) |
 
 细节图：**官网云白**加深后的非主内容区外框（空白会话，只显示通用导航与工具入口）：
 
@@ -35,7 +35,7 @@
 | --- | --- |
 | ![官网云白顶部栏与左侧栏](assets/screenshots/cloud-chrome.png) | ![官网云白右侧辅助栏](assets/screenshots/cloud-rightbar.png) |
 
-细节图：**网页版蓝白**统一加深的顶部栏与中性灰侧栏（只保留通用导航，没有工作区和会话内容）：
+细节图：**网页版蓝白**更深的蓝灰顶部窗口栏与进一步加深的冷灰蓝侧栏（只保留通用导航，没有工作区和会话内容）：
 ![网页版蓝白顶部栏与侧栏细节](assets/screenshots/web-sidebar.png)
 
 ## 安装
@@ -67,7 +67,7 @@ dsh plugin --profile desktop add dsh-deepseek-themes
 
 - 声明支持的 DSH 范围：`>=0.3.0-rc.5 <0.4.0-0`。
 - 本次实际验证：**DSH 0.3.0-rc.5，Windows 桌面版**，包括四套切换、恢复原生、开放平台雾蓝的右侧辅助栏，以及页面重载后选择仍保留。
-- 主题通过 DSH 的公开主题注册服务和 `settings.general.item` 插槽接入。开放平台雾蓝还会给原生标题栏／主栏／侧栏容器加本插件私有的 `data-dsh-dst-*` 标记，用来做渐变和把浅色 token 限定在主内容列；若未来 DSH 的 0.3.x 改了这部分原生结构，颜色 token 仍然生效，受影响的只是这两处装饰／局部映射。**声明范围以外的版本不保证可用。**
+- 主题通过 DSH 的公开主题注册服务和 `settings.general.item` 插槽接入。带氛围渐变的主题会给原生标题栏／主栏／侧栏容器加本插件私有的 `data-dsh-dst-*` 标记来做渐变。开放平台雾蓝现在整份文档都使用同一套深雾蓝 token（包括主画布卡片与 portal 菜单），不再把主区单独设成浅色；若未来 DSH 的 0.3.x 改了这部分原生结构，颜色 token 仍然生效，受影响的只是装饰性渐变。**声明范围以外的版本不保证可用。**
 
 ## 隐私与安全
 

@@ -27,7 +27,6 @@ function createDeepSeekThemesRow(React, deps) {
       },
         h('span', { className: 'dst-preview__line', style: { background: p.ink } }),
         h('span', { className: 'dst-preview__line dst-preview__line--short', style: { background: p.ink } }),
-        p.split ? h('span', { className: 'dst-preview__page', style: { background: p.split } }) : null,
         h('span', { className: 'dst-preview__chip', style: { background: p.accent } }),
       ),
       h('span', { className: 'dst-card__copy' },

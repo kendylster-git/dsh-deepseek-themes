@@ -12,9 +12,9 @@ const THEME_STRINGS = {
     'name.website-cloud-white': 'Website Cloud White',
     'hint.website-cloud-white': 'Cloud gradient · pale blue · navy ink',
     'name.web-blue-white': 'Web Blue & White',
-    'hint.web-blue-white': 'Pure white · deeper gray chrome · blue accent',
+    'hint.web-blue-white': 'Pure white · deeper slate-gray chrome · blue accent',
     'name.platform-fog-blue': 'Platform Fog Blue',
-    'hint.platform-fog-blue': 'Fog-blue chrome · white canvas · ink-black actions',
+    'hint.platform-fog-blue': 'Fog-blue chrome · deep fog-blue canvas · sky-blue accents',
   },
   zh: {
     'heading': 'DeepSeek 经典配色',
@@ -25,8 +25,8 @@ const THEME_STRINGS = {
     'name.website-cloud-white': '官网云白',
     'hint.website-cloud-white': '云雾渐变 · 淡天蓝 · 深海军蓝文字',
     'name.web-blue-white': '网页版蓝白',
-    'hint.web-blue-white': '纯白底 · 加深灰外框 · DeepSeek 蓝',
+    'hint.web-blue-white': '纯白底 · 深灰蓝外框 · DeepSeek 蓝',
     'name.platform-fog-blue': '开放平台雾蓝',
-    'hint.platform-fog-blue': '雾蓝外框 · 白色主区 · 墨黑按钮',
+    'hint.platform-fog-blue': '雾蓝钢光 · 深雾蓝主区 · 天蓝强调',
   },
 }

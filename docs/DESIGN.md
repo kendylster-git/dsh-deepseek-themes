@@ -21,8 +21,8 @@ roles. The base table is checked in as `src/base-tokens.json`; presets live in
 | --- | --- | --- |
 | `dsh-classic` | DeepSeek Harness marketing page | The dark hero's deep blue atmosphere (#23466F → #1B3658 → #14283F → #0E131B, with a lighter blue glow at the upper right), the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (#4d6bfe, #5686fe, #9ac2ff for dark-surface accent text). The static navy-to-graphite gradient covers the main canvas, with a second soft blue-gray glow rising from the lower-left (peak #1D4164, easing through #173452 and #112339 back to graphite). The sidebar has a shorter navy echo; the right dock pane uses the same dark gradient family. |
 | `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradients (white, #FDFEFF, #D2DFF1 and #B7C7E5, built from layered #A0C3F0/#92BBF1 radial washes), deep navy ink and the bright blue call to action. The main canvas keeps a bright white centre with blue cloud banks at the upper corners and a cool lower wash. Non-main chrome is deliberately deeper: window bar `#AAC9EE`; sidebar `#AAC9EE → #B8D2F0 → #C5DBF4` with a lighter top mist; right auxiliary sidebar `#B1CFEE → #BDD5F1 → #C8DDF4`. Sidebar active rows use `#96B9E5`. |
-| `web-blue-white` | DeepSeek Web login and API docs | Pure white canvas, neutral light-gray separators, original blue action pill (#3964FE, #4D6BFE), dark neutral ink. Flatter than Cloud White: no main-canvas gradient. Per the requested revision, its top window bar and sidebar share a deeper neutral gray #DCE4EC through the same `--dsw-specific-sidebar-fill` token. The white canvas and blue actions stay unchanged. |
-| `platform-fog-blue` | DeepSeek Open Platform landing/login | The steel-blue-to-charcoal left mist field (`#668BB5 → #506270 → #273955 → #111315`), the bright blue banner (`#3B82F6`, `#7EACF9`) and the right-hand white surface with ink-black primary action. |
+| `web-blue-white` | DeepSeek Web login and API docs | Pure white canvas, neutral separators, original blue action pill (#3964FE, #4D6BFE), dark neutral ink. Flatter than Cloud White: no main-canvas gradient. Its window bar is the darker slate `#98AABF`; the left and right auxiliary sidebars use the deeper cool gray-blue `#B8C5D3` with active rows `#A4B8CE`. Muted text/icons were darkened for contrast on that chrome. White canvas and blue actions are unchanged. |
+| `platform-fog-blue` | DeepSeek Open Platform landing/login | The steel-blue fog and charcoal atmosphere of the platform's public identity, rebuilt as **one dark fog-blue system**. The window bar runs `#314F6B → #263F56 → #152B3E → #0E1620`; the sidebar runs `#2D4E6A → #223D55 → #162D41 → #101E2D → #0C1620`; the right auxiliary bar uses `#294861 → #1C354B → #101E2C`. The main canvas carries soft fog light: a steel-blue radial glow peaking near `#1F354B` over a blue-slate `#0E1620` ground. Cards `#18293A`, blue-slate layers and bright sky-blue accents complete the same palette in every panel. |
 
 The four names are labels for this plugin; they are not DeepSeek product or
 theme names. Marketing sites do not specify every state of a coding chat UI,
@@ -30,22 +30,25 @@ so the remaining roles (e.g. diff colors, warning/success states, code
 highlight colors) reuse DSH's native semantic colors and are checked against
 the chosen surfaces.
 
-The first two references are atmospheric rather than flat. Their gradients are
-static CSS `background-image` layers on the marked main/sidebar containers,
-layered over ordinary semantic token colors. DSH 0.3.0-rc.5 paints an opaque
-conversation root and sidebar root over those wrappers. The presets make the
-native conversation root transparent; inside the sidebar column they set the
-inherited `--dsw-specific-sidebar-fill` to transparent so the native sidebar
-root reveals the theme gradient. The right auxiliary sidebar is a Dockkit pane
-whose docked `[data-dockkit-column][data-dockkit-content]` sections normally
-paint `--dsw-alias-bg-base`; those pane hosts receive the same gradient
+The atmospheric presets use static CSS `background-image` layers over ordinary
+semantic token colors. DSH 0.3.0-rc.5 paints an opaque conversation root and
+sidebar root over the marked wrappers. For DSH Classic, Website Cloud White
+and Platform Fog Blue the native conversation root is made transparent; inside
+the sidebar the inherited `--dsw-specific-sidebar-fill` is set to transparent
+so the native sidebar root reveals the theme gradient. The right auxiliary
+sidebar is a Dockkit pane whose docked
+`[data-dockkit-column][data-dockkit-content]` sections normally paint
+`--dsw-alias-bg-base`; those pane hosts receive the matching theme gradient
 directly, while floating panes keep their native raised-surface styling.
 Bubbles, cards, controls and text remain on the semantic tokens. Link and
-muted-text tokens were also deepened/brightened for the strongest gradient
-tone, and verification checks those flat stress colors plus the deeper cloud
-chrome and active sidebar fill. Platform Fog Blue keeps the split treatment
-described below and Web Blue & White keeps a pure white canvas with its top
-window bar and sidebar sharing the deeper gray chrome fill.
+muted-text tokens were tuned against the strongest gradient tones, and
+verification checks those stress colors plus the Cloud chrome, the darker Web
+chrome and active sidebar fill, and the Platform fog surfaces and cards.
+
+For Web Blue & White, `--dsw-specific-sidebar-fill` is the window-bar color
+`#98AABF` at the document root. A scoped sidebar rule overrides the inherited
+token and background to `#B8C5D3`; the right auxiliary pane hosts receive the
+same solid slate gray directly. Its main canvas stays pure white.
 
 ### DSH Classic composer fade
 
@@ -72,19 +75,22 @@ This is a color-only override; workspace selection, expansion, the session
 tree and keyboard focus remain native. It does not repurpose the accent token
 itself, so buttons, links and other DeepSeek Blue states keep their color.
 
-## Mixed surfaces in Platform Fog Blue
+## Unified dark Platform Fog Blue
 
-The Open Platform reference is a split composition. A single global token
-table cannot express "dark steel-blue chrome, white task canvas".
+Earlier revisions paired dark steel-blue chrome with a locally light main
+column. That produced a visible mismatch on DSH-market: the page header was
+light, while plugin cards still followed the global dark tokens, leaving dark
+cards with dark titles. The current preset removes the scoped light palette
+entirely. All 149 theme tokens are dark, so the main canvas, plugin cards,
+menus, dialogs, portals and sidebars use one coherent blue-slate system.
 
-`platform-fog-blue` therefore:
-
-1. uses a dark token table globally, so the frame, overlays, menus and portals
-   have the right dark chrome semantics;
-2. injects a scoped copy of the light token table on the native main-column
-   container, giving the task area its white background, dark text, light
-   cards and ink-black primary controls;
-3. paints the static fog gradient on the marked frame and sidebar containers.
+The main canvas, left sidebar, right auxiliary sidebar and window bar each use
+the gradients listed above; the window bar is a restrained steel-blue that
+darkens toward the right, while the deeper canvas catches soft fog light near
+its upper-left. Plugin-card titles use the ice-blue `label-primary` token
+`#F3F8FF` on the dark card fill `#18293A` (about 13.9:1), so DSH-market names
+are clearly readable. Muted text roles were raised to `#B1C6DB` for small copy
+on the brighter fog tones. The theme remains `colorScheme: dark`.
 
 The only DOM metadata the plugin adds are its own data attributes
 (`data-dsh-dst-theme` on `<html>`, `data-dsh-dst-frame` on the frame and
@@ -125,7 +131,7 @@ the custom themes and restore the native preference.
 - No dependencies and no install-time scripts.
 
 The cost of a color-only theme is that a future DSH release could rename
-tokens or change the native layout markers used by Platform Fog Blue. The
+tokens or change the native layout markers used by the atmospheric presets. The
 manifest therefore declares a narrow `0.3.0-rc.5..<0.4.0-0` range and the
 decoration / marker use is isolated so token colors keep working even if a
-gradient or the scoped light main pane cannot attach.
+gradient cannot attach.

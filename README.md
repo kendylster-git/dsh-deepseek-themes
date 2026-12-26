@@ -15,8 +15,8 @@ bundle; no dependencies, network requests, telemetry, or install scripts.
 | --- | --- | --- |
 | **DSH Classic** / DSH 经典 | [deepseek.com/harness](https://www.deepseek.com/harness/) | A deep-navy-to-graphite gradient across the top of the canvas, a softer blue-gray glow rising from the lower-left and easing gently beneath the active-chat composer, graphite surfaces and bubbles, near-white text, DeepSeek Blue actions. |
 | **Website Cloud White** / 官网云白 | [deepseek.com](https://www.deepseek.com/) | Layered white-to-pale-blue cloud gradients on the main canvas; deeper mist-blue chrome (#AAC9EE → #C5DBF4) on the top window bar and sidebar, and (#B1CFEE → #C8DDF4) on the right auxiliary sidebar; navy ink and blue actions. |
-| **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Flat pure white canvas; the top window bar and sidebar share a deeper neutral gray (#DCE4EC); DeepSeek Blue primary actions. |
-| **Platform Fog Blue** / 开放平台雾蓝 | [platform.deepseek.com](https://platform.deepseek.com/) | Steel-blue to charcoal fog gradient on the title bar and sidebars, white task canvas, ink-black primary buttons, bright blue accents. |
+| **Web Blue & White** / 网页版蓝白 | [chat.deepseek.com](https://chat.deepseek.com/) · [API docs](https://api-docs.deepseek.com/zh-cn/) | Flat pure white canvas; a darker slate-blue-gray window bar (#98AABF) above deeper cool-gray sidebars (#B8C5D3, active row #A4B8CE); DeepSeek Blue primary actions. |
+| **Platform Fog Blue** / 开放平台雾蓝 | [platform.deepseek.com](https://platform.deepseek.com/) | One coherent dark fog-blue scheme: steel-blue-to-charcoal window bar and sidebar gradient, a blue-slate main canvas with soft fog light (#1F354B → #0E1620), matching dark cards, ice-blue text and sky-blue accents. |
 
 Each preset changes the whole interface, including the chat transcript,
 message bubbles, composer, tool cards, code blocks, Markdown, menus, and
@@ -31,15 +31,16 @@ Buttons, links, and other DeepSeek Blue accents are unchanged.
 
 ### Screenshots
 
-Captured from the running plugin on DSH 0.3.0-rc.5, Windows Desktop, in a
-clean new session (main pane; personal sidebar content is intentionally not
-published).
+Captured from the running plugin on DSH 0.3.0-rc.5, Windows Desktop. Chat
+views use a clean new session with the personal sidebar excluded; the Platform
+Fog Blue preview is the public DSH-market page, showing its coherent dark cards
+and readable plugin names.
 
 | DSH Classic | Website Cloud White |
 | --- | --- |
 | ![DSH Classic](assets/screenshots/dsh-classic.png) | ![Website Cloud White](assets/screenshots/website-cloud-white.png) |
 | **Web Blue & White** | **Platform Fog Blue** |
-| ![Web Blue & White](assets/screenshots/web-blue-white.png) | ![Platform Fog Blue](assets/screenshots/platform-fog-blue.png) |
+| ![Web Blue & White](assets/screenshots/web-blue-white.png) | ![Platform Fog Blue on DSH-market](assets/screenshots/platform-fog-blue.png) |
 
 Details — the deepened cloud-blue non-main chrome of **Website Cloud White**,
 captured from a blank session (only generic navigation and tool launchers are shown):
@@ -48,8 +49,7 @@ captured from a blank session (only generic navigation and tool launchers are sh
 | --- | --- |
 | ![Website Cloud White top bar and sidebar](assets/screenshots/cloud-chrome.png) | ![Website Cloud White right auxiliary sidebar](assets/screenshots/cloud-rightbar.png) |
 
-Detail — the shared deeper neutral-gray top bar and sidebar in **Web Blue & White** (generic
-navigation only; workspaces and sessions omitted):
+Detail — **Web Blue & White** now has a darker slate-blue window bar above deeper cool-gray sidebars (generic navigation only; workspaces and sessions omitted):
 ![Web Blue & White top bar and sidebar detail](assets/screenshots/web-sidebar.png)
 
 ## Install
@@ -93,12 +93,14 @@ under the single key `dsh.deepseek-themes.v1`. A first run defaults to
   switch/native restore, a right-sidebar pass for Platform Fog Blue, and
   persistence after a page reload.
 - The theme layer uses DSH's public theme registration service and the
-  `settings.general.item` slot. Platform Fog Blue also marks DSH's native
+  `settings.general.item` slot. The atmospheric presets mark DSH's native
   frame / main / sidebar containers with private `data-dsh-dst-*` attributes
-  for its gradient and scoped light main column. If a future DSH release
-  changes that native layout, color tokens still apply and only those
-  decorative gradient/scoped roles can fall back. Versions outside the
-  declared range are not claimed to work.
+  for their gradients. Platform Fog Blue is a single dark palette for the
+  whole document, including main-canvas cards and portalled menus, rather
+  than a light island inside a dark theme. If a future DSH release changes
+  that native layout, color tokens still apply and only the decorative
+  gradient roles can fall back. Versions outside the declared range are not
+  claimed to work.
 
 ## Privacy and security
 

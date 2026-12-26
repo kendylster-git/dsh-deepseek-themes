@@ -106,12 +106,7 @@ for (const p of palettes) {
   }
   assert.ok(strings.en[`name.${p.id}`] && strings.zh[`name.${p.id}`], `${p.id}: needs both names`)
   assert.ok(strings.en[`hint.${p.id}`] && strings.zh[`hint.${p.id}`], `${p.id}: needs both hints`)
-  if (p.id === 'platform-fog-blue') {
-    assert.ok(p.mainTokens, 'platform theme needs its light main-column token map')
-    assert.deepEqual(Object.keys(p.mainTokens).sort(), baseKeys)
-  } else {
-    assert.equal(p.mainTokens, null)
-  }
+  assert.equal(p.mainTokens, undefined, `${p.id}: all regions must follow one coherent scheme`)
 }
 for (const locale of ['en', 'zh']) {
   for (const p of palettes) {
@@ -234,12 +229,49 @@ flatContrast(cloud['--dsw-alias-label-primary'], '#96b9e5', 4.5,
   'website-cloud-white primary text on active sidebar item')
 flatContrast(cloud['--dsw-alias-label-secondary'], '#96b9e5', 4.5,
   'website-cloud-white secondary text on active sidebar item')
-assert.equal(tokenTable('web-blue-white')['--dsw-specific-sidebar-fill'], '#dce4ec',
-  'Web Blue & White top bar and sidebar must share the deeper gray chrome fill')
-flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-secondary'], '#dce4ec', 4.5,
-  'web-blue-white small text on #dce4ec chrome')
-flatContrast(tokenTable('web-blue-white')['--dsw-alias-label-primary'], '#dce4ec', 4.5,
-  'web-blue-white primary text on #dce4ec chrome')
+const web = tokenTable('web-blue-white')
+assert.equal(web['--dsw-specific-sidebar-fill'], '#98aabf',
+  'Web Blue & White window bar must use the new darker slate gray')
+assert.equal(web['--dsw-specific-sidebar-nav-item-active'], '#a4b8ce',
+  'Web Blue & White active sidebar item must deepen with the sidebar')
+assert.match(source, /--dsw-specific-sidebar-fill: #b8c5d3;/, 'Web Blue & White sidebar must be darker slate gray')
+for (const [role, token] of [
+  ['primary', '--dsw-alias-label-primary'],
+  ['secondary', '--dsw-alias-label-secondary'],
+  ['tertiary', '--dsw-alias-label-tertiary'],
+  ['caption', '--dsw-alias-label-caption'],
+  ['menu icon', '--dsw-alias-menu-icon'],
+]) {
+  flatContrast(web[token], '#98aabf', 4.5, `web-blue-white on #98aabf window bar / ${role}`)
+  flatContrast(web[token], '#b8c5d3', 4.5, `web-blue-white on #b8c5d3 sidebar / ${role}`)
+}
+flatContrast(web['--dsw-alias-label-primary'], '#a4b8ce', 4.5,
+  'web-blue-white primary text on active sidebar item')
+flatContrast(web['--dsw-alias-label-secondary'], '#a4b8ce', 4.5,
+  'web-blue-white secondary text on active sidebar item')
+
+const fog = tokenTable('platform-fog-blue')
+for (const [surface, hex] of [
+  ['main canvas / fog glow', '#1f354b'],
+  ['window bar / steel end', '#314f6b'],
+  ['sidebar / steel end', '#2d4e6a'],
+  ['rightbar / steel end', '#294861'],
+]) {
+  for (const [role, token] of [
+    ['primary', '--dsw-alias-label-primary'],
+    ['secondary', '--dsw-alias-label-secondary'],
+    ['tertiary', '--dsw-alias-label-tertiary'],
+    ['caption', '--dsw-alias-label-caption'],
+    ['link', '--dsw-alias-link'],
+    ['menu icon', '--dsw-alias-menu-icon'],
+  ]) {
+    flatContrast(fog[token], hex, 4.5, `platform-fog-blue on ${surface} ${hex} / ${role}`)
+  }
+}
+flatContrast(fog['--dsw-alias-label-primary'], fog['--dsw-alias-card-fill'], 7,
+  'platform-fog-blue plugin-card title on card fill')
+flatContrast(fog['--dsw-alias-label-secondary'], fog['--dsw-alias-card-fill'], 4.5,
+  'platform-fog-blue plugin-card secondary text on card fill')
 
 process.stdout.write(`Verified ${palettes.length} themes × ${baseKeys.length} tokens, metadata, files and bundle hygiene.\n`)
 process.stdout.write(report.slice(0, 12).join('\n') + `\n… ${report.length} contrast checks passed in total.\n`)

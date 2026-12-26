@@ -272,14 +272,14 @@ window.__ModuleLoader__.load({
       '--dsw-alias-label-primary-bluish': '#1e3a8a',
       '--dsw-alias-label-primary-foreground': '#ffffff',
       '--dsw-alias-label-primary-inverted': '#ffffff',
-      '--dsw-alias-label-secondary': '#4b5563',
-      '--dsw-alias-label-tertiary': '#6b7280',
-      '--dsw-alias-label-caption': '#9ca3af',
+      '--dsw-alias-label-secondary': '#1f2937',
+      '--dsw-alias-label-tertiary': '#2f3e50',
+      '--dsw-alias-label-caption': '#2f3e50',
       '--dsw-alias-label-dimmed': '#d8dee8',
       '--dsw-alias-label-on-color': '#ffffff',
-      '--dsw-alias-label-document-preview': '#4b5563',
+      '--dsw-alias-label-document-preview': '#1f2937',
       '--dsw-alias-link': '#2f5be8',
-      '--dsw-alias-menu-icon': '#374151',
+      '--dsw-alias-menu-icon': '#1f2937',
       '--dsw-alias-markdown-citation': '#f1f4f9',
       '--dsw-alias-markdown-code-block': '#f7f8fa',
       '--dsw-alias-markdown-code-block-banner': '#f2f4f7',
@@ -292,8 +292,8 @@ window.__ModuleLoader__.load({
       '--dsw-alias-state-business-tertiary': '#e3ecff',
       '--dsw-alias-turn-trigger-bg': '#f7f8fa',
       '--dsw-alias-turn-trigger-bg-hover': 'rgba(17, 24, 39, 0.06)',
-      '--dsw-specific-sidebar-fill': '#dce4ec',
-      '--dsw-specific-sidebar-nav-item-active': '#eef3ff',
+      '--dsw-specific-sidebar-fill': '#98aabf',
+      '--dsw-specific-sidebar-nav-item-active': '#a4b8ce',
       '--dsw-specific-sidebar-nav-item-active-accent': '#d7e3ff',
       '--dsw-specific-sidebar-right-flash': '#3964fe',
       '--dsw-specific-bubble': '#eef3ff',
@@ -315,16 +315,15 @@ window.__ModuleLoader__.load({
     }
 
     /*
-     * 4. Platform Fog Blue — platform.deepseek.com is a split composition: a
-     *    steel-blue to charcoal left field, a bright blue announcement accent,
-     *    and a crisp white task surface with ink-black primary actions on the
-     *    right. The theme applies the mist gradient to the application chrome
-     *    (title bar, both sidebars) and keeps the main task surface light.
-     *
-     *    The dark palette is the chrome. platformMainOverrides is scoped to the
-     *    main column at runtime, so dialogs and menus that portal to <body>
-     *    keep the darker chrome palette.
+     * 4. Platform Fog Blue — the steel-blue mist and charcoal of the Open Platform
+     *    landing, carried through one coherent dark fog-blue system. An earlier
+     *    revision used a dark document with a locally light main column; third-
+     *    party surfaces such as DSH-market cards still followed the dark tokens
+     *    and produced dark text on dark cards. This preset now keeps every region
+     *    and portal on the same dark fog palette: steel-blue chrome, blue-slate
+     *    surfaces, ice-blue text and bright sky-blue accents.
      */
+
     const PLATFORM_FOG_BLUE_DARK_OVERRIDES = {
       '--dsw-alias-bg-base': '#0e1620',
       '--dsw-alias-bg-document-preview': '#0d1721',
@@ -372,12 +371,12 @@ window.__ModuleLoader__.load({
       '--dsw-alias-label-primary-foreground': '#0e1620',
       '--dsw-alias-label-primary-inverted': '#1d3143',
       '--dsw-alias-label-secondary': '#c7d7e8',
-      '--dsw-alias-label-tertiary': '#97aec5',
-      '--dsw-alias-label-caption': '#718aa3',
+      '--dsw-alias-label-tertiary': '#b1c6db',
+      '--dsw-alias-label-caption': '#b1c6db',
       '--dsw-alias-label-dimmed': '#33495f',
       '--dsw-alias-label-on-color': '#ffffff',
       '--dsw-alias-label-document-preview': '#c7d7e8',
-      '--dsw-alias-link': '#8dbdff',
+      '--dsw-alias-link': '#9ac8ff',
       '--dsw-alias-menu-icon': '#d6e2f0',
       '--dsw-alias-markdown-citation': '#1a2d40',
       '--dsw-alias-markdown-code-block': '#0d1721',
@@ -415,95 +414,6 @@ window.__ModuleLoader__.load({
       '--dsw-alias-scrollbar-bg-l2': '#36516b',
       '--dsw-alias-scrollbar-hover-l1': '#486a89',
       '--dsw-alias-scrollbar-hover-l2': '#486a89',
-    }
-
-    /* Light tokens scoped to the main working column of Platform Fog Blue. */
-    const PLATFORM_FOG_BLUE_MAIN_OVERRIDES = {
-      '--dsw-alias-bg-base': '#ffffff',
-      '--dsw-alias-bg-document-preview': '#f3f5f8',
-      '--dsw-alias-bg-layer-1': '#ffffff',
-      '--dsw-alias-bg-layer-2': '#f8fafc',
-      '--dsw-alias-bg-layer-3': '#ffffff',
-      '--dsw-alias-bg-overlay': '#eef2f6',
-      '--dsw-alias-bg-module-platform': '#f3f6fa',
-      '--dsw-alias-bg-multi-select': '#eff3f8',
-      '--dsw-alias-bg-skeleton': 'rgba(15, 23, 42, 0.05)',
-      '--dsw-alias-bg-mask-drop': 'rgba(255, 255, 255, 0.82)',
-      '--dsw-alias-appearance-selected-fill': '#e8f0fe',
-      '--dsw-alias-appearance-selected-border': '#2563eb',
-      '--dsw-alias-border-l1': 'rgba(15, 23, 42, 0.06)',
-      '--dsw-alias-border-l2': 'rgba(15, 23, 42, 0.10)',
-      '--dsw-alias-border-l3': 'rgba(15, 23, 42, 0.14)',
-      '--dsw-alias-border-l4': 'rgba(15, 23, 42, 0.18)',
-      '--dsw-alias-border-l2-darkmode-thin': 'rgba(15, 23, 42, 0.10)',
-      '--dsw-alias-border-selected': '#2563eb',
-      '--dsw-alias-brand-primary': '#111315',
-      '--dsw-alias-brand-primary-invert': '#ffffff',
-      '--dsw-alias-brand-primary-new-colorprimary-new-color': '#3b82f6',
-      '--dsw-alias-brand-text': '#111315',
-      '--dsw-alias-button-elevated-fill': '#ffffff',
-      '--dsw-alias-button-floating-fill': '#ffffff',
-      '--dsw-alias-button-floating-hover': '#f1f4f8',
-      '--dsw-alias-button-ghost-active-border': '#8aa8ff',
-      '--dsw-alias-button-ghost-active-fill': '#eaf1ff',
-      '--dsw-alias-button-ghost-active-hover': '#e0eaff',
-      '--dsw-alias-button-info-fill': '#2563eb',
-      '--dsw-alias-button-info-hover': '#1d4ed8',
-      '--dsw-alias-button-primary-fill': '#111315',
-      '--dsw-alias-button-primary-hover': '#2b3038',
-      '--dsw-alias-button-primary-dimmed': '#e3e8ef',
-      '--dsw-alias-card-fill': '#f8fafc',
-      '--dsw-alias-card-fill-hover': '#f1f5f9',
-      '--dsw-alias-card-tile-fill': 'rgba(255, 255, 255, 0.60)',
-      '--dsw-alias-interactive-bg-hover': 'rgba(17, 24, 39, 0.05)',
-      '--dsw-alias-interactive-bg-active': 'rgba(17, 24, 39, 0.09)',
-      '--dsw-alias-interactive-bg-hover-accent': 'rgba(37, 99, 235, 0.12)',
-      '--dsw-alias-interactive-bg-hover-solid': '#f1f4f8',
-      '--dsw-alias-label-primary': '#111315',
-      '--dsw-alias-label-primary-dimmed': '#0b0f14',
-      '--dsw-alias-label-primary-bluish': '#1e3a8a',
-      '--dsw-alias-label-primary-foreground': '#ffffff',
-      '--dsw-alias-label-primary-inverted': '#ffffff',
-      '--dsw-alias-label-secondary': '#48515d',
-      '--dsw-alias-label-tertiary': '#6b7280',
-      '--dsw-alias-label-caption': '#9aa3af',
-      '--dsw-alias-label-dimmed': '#d9dee5',
-      '--dsw-alias-label-on-color': '#ffffff',
-      '--dsw-alias-label-document-preview': '#48515d',
-      '--dsw-alias-link': '#2563eb',
-      '--dsw-alias-menu-icon': '#374151',
-      '--dsw-alias-markdown-citation': '#edf2f7',
-      '--dsw-alias-markdown-code-block': '#f5f7fa',
-      '--dsw-alias-markdown-code-block-banner': '#eef2f6',
-      '--dsw-alias-markdown-code-segment-selected': '#ffffff',
-      '--dsw-alias-markdown-code-segment-unselected': '#f5f7fa',
-      '--dsw-alias-markdown-inline-code': '#f1f4f8',
-      '--dsw-alias-markdown-placeholder': '#f1f4f8',
-      '--dsw-alias-markdown-tag': '#edf1f5',
-      '--dsw-alias-state-business-primary': '#2563eb',
-      '--dsw-alias-state-business-tertiary': '#e0ecff',
-      '--dsw-alias-turn-trigger-bg': '#f5f7fa',
-      '--dsw-alias-turn-trigger-bg-hover': 'rgba(17, 24, 39, 0.06)',
-      '--dsw-specific-sidebar-fill': '#f7f9fc',
-      '--dsw-specific-sidebar-nav-item-active': '#eaf1ff',
-      '--dsw-specific-sidebar-nav-item-active-accent': '#d6e5ff',
-      '--dsw-specific-sidebar-right-flash': '#3b82f6',
-      '--dsw-specific-bubble': '#eaf3ff',
-      '--dsw-specific-bubble-highlight': '#d6e8ff',
-      '--dsw-specific-input-major': '#ffffff',
-      '--dsw-specific-login-input': '#f7f9fc',
-      '--dsw-specific-selector': '#f1f4f8',
-      '--dsw-specific-tip': '#f1f4f8',
-      '--dsw-specific-guide-hero': '#e9edf2',
-      '--dsw-menu-surface-fill': 'rgba(255, 255, 255, 0.86)',
-      '--dsw-specific-menu': 'rgba(255, 255, 255, 0.86)',
-      '--dsw-alias-menu-group-header-fill': 'rgba(249, 250, 251, 0.96)',
-      '--dsw-alias-chart-messages': '#3b82f6',
-      '--dsw-alias-chart-system': '#9aa3af',
-      '--dsw-alias-scrollbar-bg-l1': '#d7dde5',
-      '--dsw-alias-scrollbar-bg-l2': '#d7dde5',
-      '--dsw-alias-scrollbar-hover-l1': '#b8c1cf',
-      '--dsw-alias-scrollbar-hover-l2': '#b8c1cf',
     }
 
     const THEMES = [
@@ -545,13 +455,11 @@ window.__ModuleLoader__.load({
         colorScheme: 'dark',
         base: 'dark',
         preview: {
-          background: 'linear-gradient(155deg, #668bb5 0%, #3a5064 42%, #111315 100%)',
-          accent: '#7eacf9',
-          ink: '#f3f8ff',
-          split: '#ffffff',
+          background: 'linear-gradient(155deg, #668bb5 0%, #2c4d66 38%, #132a3e 70%, #0e1d2c 100%)',
+          accent: '#8dbdff',
+          ink: '#eef6ff',
         },
         overrides: PLATFORM_FOG_BLUE_DARK_OVERRIDES,
-        mainOverrides: PLATFORM_FOG_BLUE_MAIN_OVERRIDES,
       },
     ]
 
@@ -569,9 +477,9 @@ window.__ModuleLoader__.load({
         'name.website-cloud-white': 'Website Cloud White',
         'hint.website-cloud-white': 'Cloud gradient · pale blue · navy ink',
         'name.web-blue-white': 'Web Blue & White',
-        'hint.web-blue-white': 'Pure white · deeper gray chrome · blue accent',
+        'hint.web-blue-white': 'Pure white · deeper slate-gray chrome · blue accent',
         'name.platform-fog-blue': 'Platform Fog Blue',
-        'hint.platform-fog-blue': 'Fog-blue chrome · white canvas · ink-black actions',
+        'hint.platform-fog-blue': 'Fog-blue chrome · deep fog-blue canvas · sky-blue accents',
       },
       zh: {
         'heading': 'DeepSeek 经典配色',
@@ -582,9 +490,9 @@ window.__ModuleLoader__.load({
         'name.website-cloud-white': '官网云白',
         'hint.website-cloud-white': '云雾渐变 · 淡天蓝 · 深海军蓝文字',
         'name.web-blue-white': '网页版蓝白',
-        'hint.web-blue-white': '纯白底 · 加深灰外框 · DeepSeek 蓝',
+        'hint.web-blue-white': '纯白底 · 深灰蓝外框 · DeepSeek 蓝',
         'name.platform-fog-blue': '开放平台雾蓝',
-        'hint.platform-fog-blue': '雾蓝外框 · 白色主区 · 墨黑按钮',
+        'hint.platform-fog-blue': '雾蓝钢光 · 深雾蓝主区 · 天蓝强调',
       },
     }
 
@@ -617,7 +525,6 @@ window.__ModuleLoader__.load({
           },
             h('span', { className: 'dst-preview__line', style: { background: p.ink } }),
             h('span', { className: 'dst-preview__line dst-preview__line--short', style: { background: p.ink } }),
-            p.split ? h('span', { className: 'dst-preview__page', style: { background: p.split } }) : null,
             h('span', { className: 'dst-preview__chip', style: { background: p.accent } }),
           ),
           h('span', { className: 'dst-card__copy' },
@@ -678,23 +585,13 @@ window.__ModuleLoader__.load({
       return THEMES.map((preset) => ({
         ...preset,
         tokens: Object.assign({}, BASE_TOKEN_DATA[preset.base], preset.overrides),
-        mainTokens: preset.mainOverrides
-          ? Object.assign({}, BASE_TOKEN_DATA.light, preset.mainOverrides)
-          : null,
         themeId: `${THEME_ID_PREFIX}${preset.id}`,
       }))
     }
 
     const DST_PALETTES = dstBuildPalettes()
 
-    function dstStyleDeclarations(tokens) {
-      return Object.keys(tokens).sort()
-        .map((name) => `  ${name}: ${tokens[name]};`)
-        .join('\n')
-    }
-
     function dstBuildStyleText() {
-      const platform = DST_PALETTES.find((preset) => preset.id === 'platform-fog-blue')
       return `
     /* ---- settings row: follows the active DSH theme tokens ---- */
     .dst-row {
@@ -780,15 +677,6 @@ window.__ModuleLoader__.load({
       top: 16px;
       width: 21%;
       opacity: 0.36;
-    }
-    .dst-preview__page {
-      position: absolute;
-      right: 6px;
-      top: 6px;
-      bottom: 6px;
-      width: 34%;
-      border-radius: 4px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
     }
     .dst-preview__chip {
       position: absolute;
@@ -956,27 +844,54 @@ window.__ModuleLoader__.load({
         linear-gradient(180deg, #b1cfee 0%, #bdd5f1 48%, #c8ddf4 100%);
     }
 
-    /* ---- Platform Fog Blue: dark steel-blue chrome, light task column ---- */
+    /* ---- Web Blue & White: a darker slate-gray frame; the window bar is a step
+       deeper than the left and right auxiliary sidebars. The white canvas and blue
+       actions remain unchanged. ---- */
+    html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='sidebar'] {
+      --dsw-specific-sidebar-fill: #b8c5d3;
+      background-color: #b8c5d3;
+    }
+    html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] {
+      background-color: #b8c5d3;
+    }
+    html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-column][data-dockkit-content],
+    html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-empty] {
+      background-color: #b8c5d3;
+    }
+
+    /* ---- Platform Fog Blue: one dark fog-blue system across canvas and chrome ---- */
     html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}] {
-      background-color: #111315;
-      background-image: linear-gradient(155deg, #668bb5 0%, #506270 26%, #2b3a49 55%, #111315 100%);
+      background-color: #0e1620;
+      background-image: linear-gradient(155deg, #416785 0%, #2d4e6a 24%, #1c3044 55%, #0e1620 100%);
     }
     html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}]::before {
-      background: linear-gradient(90deg, #668bb5 0%, #3d566c 48%, #111315 100%);
+      background: linear-gradient(90deg, #314f6b 0%, #263f56 42%, #152b3e 72%, #0e1620 100%);
     }
     html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='sidebar'] {
-      background-color: #273955;
-      background-image: linear-gradient(162deg, #668bb5 0%, #506270 34%, #273955 68%, #111315 100%);
+      --dsw-specific-sidebar-fill: transparent;
+      background-color: #152533;
+      background-image: linear-gradient(166deg, #2d4e6a 0%, #223d55 28%, #162d41 58%, #101e2d 82%, #0c1620 100%);
       border-right-color: rgba(190, 220, 255, 0.14);
     }
     html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='rightbar'] {
-      background-color: #1b2a37;
-      background-image: linear-gradient(160deg, #506270 0%, #273955 46%, #111315 100%);
+      background-color: #142333;
+      background-image: linear-gradient(160deg, #294861 0%, #1c354b 44%, #101e2c 100%);
       border-left-color: rgba(190, 220, 255, 0.12);
     }
+    html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-column][data-dockkit-content],
+    html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-empty] {
+      background-color: #142333;
+      background-image: linear-gradient(160deg, #294861 0%, #1c354b 44%, #101e2c 100%);
+    }
     html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='main'] {
-      color-scheme: light;
-    ${platform.mainTokens ? dstStyleDeclarations(platform.mainTokens) : ''}
+      background-color: var(--dsw-alias-bg-base);
+      background-image:
+        radial-gradient(92% 60% at 14% -10%, rgba(102, 139, 181, 0.30) 0%, rgba(54, 87, 112, 0.16) 38%, rgba(14, 22, 32, 0) 74%),
+        radial-gradient(56% 48% at 100% 110%, rgba(46, 97, 137, 0.24) 0%, rgba(24, 52, 73, 0.10) 48%, rgba(14, 22, 32, 0) 78%),
+        linear-gradient(158deg, #122436 0%, #101e2d 36%, #0e1620 72%, #0c141d 100%);
+    }
+    html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='main'] [data-phase] {
+      background: transparent;
     }
     `
     }

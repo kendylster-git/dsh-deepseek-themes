@@ -45,6 +45,16 @@ follows [Semantic Versioning](https://semver.org/).
   that scrim with eased alpha stops over the full composer seat, so the
   navy-to-graphite ramp remains continuous. Only the active-chat scrim in
   DSH Classic changes; composer content and the other presets are untouched.
+- Reworked Platform Fog Blue into one coherent dark fog-blue system after
+  reviewing DSH-market. The locally light main-column palette was removed:
+  main canvas, cards and portals now all use deep blue-slate tokens, ice-blue
+  text and brighter sky-blue accents. Steel-blue fog gradients are visible
+  on the window bar, both sidebars and the main canvas; plugin titles now use
+  light text on dark cards. Web Blue & White's non-main chrome was deepened
+  again: window bar `#98AABF`, both auxiliary sidebars `#B8C5D3`, active rows
+  `#A4B8CE`, with muted text/icons darkened to stay readable. The white Web
+  canvas and DeepSeek Blue actions are unchanged. Verification now runs 100
+  contrast checks including Platform fog-gradient surfaces and plugin cards.
 - Zero-dependency build and verification scripts.
 
 ### Verified
