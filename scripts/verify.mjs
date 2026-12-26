@@ -68,6 +68,17 @@ assert.match(source, /\[class\*='folderActive'\]\s*\{\s*color: var\(--dsw-alias-
   'active workspace folders must share the neutral inactive-folder color in every theme')
 assert.match(source, /\[data-phase='active'\] \[class\*='composerSeat'\]\s*\{\s*background: linear-gradient\(/,
   'DSH Classic must soften the active composer scrim over the lower-left glow')
+assert.ok(source.includes([
+  'html[${DST_THEME_ATTR}] [${DST_FRAME_ATTR}],',
+  '    html[${DST_THEME_ATTR}] [${DST_FRAME_ATTR}]::before {',
+  '      background-color: var(--dsw-specific-sidebar-fill);',
+  '      background-image: none;',
+].join('\n')), 'all presets must share the caption-bar fill with the rounded-corner frame wedge')
+assert.equal(
+  source.split('linear-gradient(90deg, #314f6b 0%, #263f56 42%, #152b3e 72%, #0e1620 100%)').length - 1,
+  2,
+  'Platform Fog Blue frame and caption bar must use the same horizontal gradient',
+)
 new vm.Script(source, { filename: 'client.js' })
 
 // --- Palettes ------------------------------------------------------------------------

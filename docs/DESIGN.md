@@ -75,6 +75,18 @@ This is a color-only override; workspace selection, expansion, the session
 tree and keyboard focus remain native. It does not repurpose the accent token
 itself, so buttons, links and other DeepSeek Blue states keep their color.
 
+### Windows caption bar and rounded-corner frame
+
+On Windows DSH paints the `"应用 / 编辑"` caption row with `.frame::before` and
+reveals `.frame`'s own background through the rounded top-left corner of the
+main column. Platform Fog Blue had given those two frame layers different
+gradients, which produced a brighter curved wedge at that corner. The theme
+styles now set the frame and its `::before` caption layer from the same fill
+in every preset: the root `--dsw-specific-sidebar-fill` color for DSH Classic,
+Website Cloud White and Web Blue & White, and one identical `90deg` steel-blue
+gradient for both layers in Platform Fog Blue. The corner wedge therefore
+blends into the caption bar instead of drawing a separate outline.
+
 ## Unified dark Platform Fog Blue
 
 Earlier revisions paired dark steel-blue chrome with a locally light main

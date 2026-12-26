@@ -192,6 +192,14 @@ html[${DST_THEME_ATTR}] [class*='folderActive'] {
   color: var(--dsw-alias-label-tertiary);
 }
 
+/* ---- Window chrome: the frame seen through the rounded main-column corner
+   uses exactly the same fill as the "应用 / 编辑" caption row in every preset. ---- */
+html[${DST_THEME_ATTR}] [${DST_FRAME_ATTR}],
+html[${DST_THEME_ATTR}] [${DST_FRAME_ATTR}]::before {
+  background-color: var(--dsw-specific-sidebar-fill);
+  background-image: none;
+}
+
 /* ---- DSH Classic: the deep navy glow of the Harness hero over graphite ---- */
 html[${DST_THEME_ATTR}='dsh-classic'] [${DST_REGION_ATTR}='main'] {
   background-color: var(--dsw-alias-bg-base);
@@ -294,11 +302,12 @@ html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] [data-d
 
 /* ---- Platform Fog Blue: one dark fog-blue system across canvas and chrome ---- */
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}] {
-  background-color: #0e1620;
-  background-image: linear-gradient(155deg, #416785 0%, #2d4e6a 24%, #1c3044 55%, #0e1620 100%);
+  background-color: #314f6b;
+  background-image: linear-gradient(90deg, #314f6b 0%, #263f56 42%, #152b3e 72%, #0e1620 100%);
 }
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_FRAME_ATTR}]::before {
-  background: linear-gradient(90deg, #314f6b 0%, #263f56 42%, #152b3e 72%, #0e1620 100%);
+  background-color: #314f6b;
+  background-image: linear-gradient(90deg, #314f6b 0%, #263f56 42%, #152b3e 72%, #0e1620 100%);
 }
 html[${DST_THEME_ATTR}='platform-fog-blue'] [${DST_REGION_ATTR}='sidebar'] {
   --dsw-specific-sidebar-fill: transparent;

@@ -55,6 +55,11 @@ follows [Semantic Versioning](https://semver.org/).
   `#A4B8CE`, with muted text/icons darkened to stay readable. The white Web
   canvas and DeepSeek Blue actions are unchanged. Verification now runs 100
   contrast checks including Platform fog-gradient surfaces and plugin cards.
+- Unified the Windows caption bar with the frame visible through the rounded
+  top-left corner of the main column in every preset. DSH Classic, Website
+  Cloud White and Web Blue & White use their single sidebar-fill color for
+  both surfaces; Platform Fog Blue uses the exact same horizontal steel-blue
+  gradient for both, removing the brighter curved wedge at the corner.
 - Zero-dependency build and verification scripts.
 
 ### Verified

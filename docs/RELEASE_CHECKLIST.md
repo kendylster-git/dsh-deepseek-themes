@@ -152,6 +152,13 @@ entry containing four selectable presets.
   from this final build; the Platform gallery image is the live DSH-market
   page cropped to its main content (no personal sidebar). It shows the same
   readable cards that prompted the redesign.
+- Caption/corner consistency pass: built bundle assertions require the shared
+  frame/caption fill and the same Platform gradient on both layers. Live
+  captures on Windows DSH 0.3.0-rc.5 at the original 1282px window: the
+  caption-bar and corner-wedge pixels both read `#101721` in DSH Classic,
+  `#aac9ee` in Website Cloud White, `#98aabf` in Web Blue & White, and the
+  Platform Fog Blue rounded corner no longer shows the old `#365a77` bright
+  wedge—it now blends with the `#2b4660` caption-bar fill at that x-position.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.

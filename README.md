@@ -29,6 +29,10 @@ the active workspace does not get a special accent-colored folder icon. The
 expanded workspace tree and selected conversation still show where you are.
 Buttons, links, and other DeepSeek Blue accents are unchanged.
 
+On Windows, the frame revealed around the rounded top-left corner of the main
+column uses the same fill as the top **应用 / 编辑** caption bar in every preset;
+there is no differently colored ring or wedge at that corner.
+
 ### Screenshots
 
 Captured from the running plugin on DSH 0.3.0-rc.5, Windows Desktop. Chat
