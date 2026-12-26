@@ -39,11 +39,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/dsh-deepseek-themes.git"
+    "url": "git+https://github.com/kendylster-git/dsh-deepseek-themes.git"
   },
-  "homepage": "https://github.com/OWNER/dsh-deepseek-themes#readme",
+  "homepage": "https://github.com/kendylster-git/dsh-deepseek-themes#readme",
   "bugs": {
-    "url": "https://github.com/OWNER/dsh-deepseek-themes/issues"
+    "url": "https://github.com/kendylster-git/dsh-deepseek-themes/issues"
   },
   "publishConfig": {
     "access": "public"

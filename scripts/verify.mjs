@@ -18,6 +18,10 @@ assert.equal(pkg.name, 'dsh-deepseek-themes')
 assert.match(pkg.version, /^\d+\.\d+\.\d+$/)
 assert.equal(pkg.private, undefined)
 assert.equal(pkg.license, 'MIT')
+assert.equal(pkg.repository?.url, 'git+https://github.com/kendylster-git/dsh-deepseek-themes.git')
+assert.equal(pkg.homepage, 'https://github.com/kendylster-git/dsh-deepseek-themes#readme')
+assert.equal(pkg.bugs?.url, 'https://github.com/kendylster-git/dsh-deepseek-themes/issues')
+assert.equal(pkg.publishConfig?.access, 'public')
 assert.ok(pkg.dsh?.bundle?.patch, 'dsh.bundle.patch is required for listing')
 assert.ok(pkg.dsh?.client?.platform === 'web', 'web client manifest is required')
 assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
@@ -34,6 +38,13 @@ for (const file of ['index.js', 'client.js', 'cordis.patch.yml', 'LICENSE', 'REA
   'locale/en.json', 'locale/zh.json', 'assets/icon.png', 'screenshots.json']) {
   assert.ok(existsSync(join(root, file)), `missing release file: ${file}`)
 }
+const submissionFile = 'docs/submission/kendylster-git__dsh-deepseek-themes.yml'
+assert.ok(existsSync(join(root, submissionFile)), 'missing owner-named marketplace submission file')
+const submission = read(submissionFile)
+assert.ok(submission.includes('https://github.com/kendylster-git/dsh-deepseek-themes'))
+assert.ok(submission.includes('name: kendylster-git/dsh-deepseek-themes'))
+assert.ok(submission.includes('category: theme'))
+assert.ok(!/\bOWNER\b/.test(submission), 'submission still has placeholder owner')
 const icon = readFileSync(join(root, 'assets/icon.png'))
 assert.deepEqual([...icon.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'icon must be PNG')
 assert.ok(statSync(join(root, 'assets/icon.png')).size <= 256 * 1024, 'icon must fit plugin manager limit')
@@ -52,6 +63,11 @@ for (const file of ['README.md', 'README.zh.md']) {
 }
 const shots = JSON.parse(read('screenshots.json'))
 assert.ok(Array.isArray(shots) && shots.length >= 1 && shots.length <= 8)
+for (const oldPlaceholder of ['OWNER/dsh-deepseek-themes', 'github.com/OWNER/dsh-deepseek-themes']) {
+  for (const file of ['package.json', submissionFile]) {
+    assert.ok(!read(file).includes(oldPlaceholder), `${file} still contains ${oldPlaceholder}`)
+  }
+}
 for (const path of shots) {
   assert.ok(!path.startsWith('/') && !path.includes('..'), 'screenshot path must stay in the package')
   assert.ok(existsSync(join(root, path)), `missing screenshot: ${path}`)
