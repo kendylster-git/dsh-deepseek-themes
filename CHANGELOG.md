@@ -50,16 +50,26 @@ follows [Semantic Versioning](https://semver.org/).
   main canvas, cards and portals now all use deep blue-slate tokens, ice-blue
   text and brighter sky-blue accents. Steel-blue fog gradients are visible
   on the window bar, both sidebars and the main canvas; plugin titles now use
-  light text on dark cards. Web Blue & White's non-main chrome was deepened
-  again: window bar `#98AABF`, both auxiliary sidebars `#B8C5D3`, active rows
+  light text on dark cards. An intermediate Web Blue & White pass (later
+  superseded by the logo-blue rewrite below) used window bar `#98AABF`, both auxiliary sidebars `#B8C5D3`, active rows
   `#A4B8CE`, with muted text/icons darkened to stay readable. The white Web
-  canvas and DeepSeek Blue actions are unchanged. Verification now runs 100
+  canvas and DeepSeek Blue actions are unchanged. Verification runs 99
   contrast checks including Platform fog-gradient surfaces and plugin cards.
 - Unified the Windows caption bar with the frame visible through the rounded
   top-left corner of the main column in every preset. DSH Classic, Website
   Cloud White and Web Blue & White use their single sidebar-fill color for
   both surfaces; Platform Fog Blue uses the exact same horizontal steel-blue
   gradient for both, removing the brighter curved wedge at the corner.
+- Re-anchored Web Blue & White to the DeepSeek Logo Blue family after the
+  palette drifted toward neutral gray. Brand text, buttons, links, selection
+  and accent roles now use logo blue (`#4D6BFE`, with link text `#3451E8`),
+  and the in-app DeepSeek brand identity is explicitly recolored to
+  `#4D6BFE`. The exterior is blue-white rather than gray-white: window bar
+  `#718BFF`, sidebar gradient `#E8F0FF → #D8E5FF → #B9CEFF → #9DB3FF`
+  (active row `#7894FF`), and matching blue rightbar gradient. Main surfaces
+  stay white with subtle blue-white secondary tints and deep navy text.
+  Verification now runs 99 contrast checks including the new logo-blue
+  chrome, active row, links and brand text.
 - Zero-dependency build and verification scripts.
 
 ### Verified

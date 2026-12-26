@@ -241,11 +241,37 @@ flatContrast(cloud['--dsw-alias-label-primary'], '#96b9e5', 4.5,
 flatContrast(cloud['--dsw-alias-label-secondary'], '#96b9e5', 4.5,
   'website-cloud-white secondary text on active sidebar item')
 const web = tokenTable('web-blue-white')
-assert.equal(web['--dsw-specific-sidebar-fill'], '#98aabf',
-  'Web Blue & White window bar must use the new darker slate gray')
-assert.equal(web['--dsw-specific-sidebar-nav-item-active'], '#a4b8ce',
-  'Web Blue & White active sidebar item must deepen with the sidebar')
-assert.match(source, /--dsw-specific-sidebar-fill: #b8c5d3;/, 'Web Blue & White sidebar must be darker slate gray')
+assert.equal(web['--dsw-specific-sidebar-fill'], '#718bff',
+  'Web Blue & White window bar must use the deeper logo-blue family')
+assert.equal(web['--dsw-specific-sidebar-nav-item-active'], '#7894ff',
+  'Web Blue & White active sidebar item must use the richer logo-blue tint')
+for (const token of [
+  '--dsw-alias-brand-primary',
+  '--dsw-alias-brand-text',
+  '--dsw-alias-button-info-fill',
+  '--dsw-alias-button-primary-fill',
+  '--dsw-alias-appearance-selected-border',
+  '--dsw-alias-border-selected',
+  '--dsw-alias-state-business-primary',
+  '--dsw-specific-sidebar-right-flash',
+]) {
+  assert.equal(web[token], '#4d6bfe', `Web Blue & White ${token} must use DeepSeek logo blue #4D6BFE`)
+}
+assert.equal(web['--dsw-alias-link'], '#3451e8', 'Web Blue & White text links need the darker logo-blue shade for AA contrast')
+assert.match(source, /--dsw-specific-sidebar-fill: transparent;/,
+  'Web Blue & White must make the native sidebar root transparent so its logo-blue gradient renders')
+assert.ok(source.includes('background-image: linear-gradient(180deg, #e8f0ff 0%, #d8e5ff 18%, #b9ceff 54%, #9db3ff 100%);'),
+  'Web Blue & White must carry the pale-to-deep logo-blue sidebar gradient')
+assert.ok(source.includes("html[${DST_THEME_ATTR}='web-blue-white'] [class*='brandIdentity']"),
+  'Web Blue & White must target the in-app DeepSeek brand identity for its logo-blue wordmark')
+assert.match(source, /\[class\*='brandIdentity'\]\s*\{\s*color: #4d6bfe;/, 'Web Blue & White wordmark must use #4D6BFE')
+for (const [role, token] of [
+  ['primary', '--dsw-alias-label-primary'],
+  ['secondary', '--dsw-alias-label-secondary'],
+  ['menu icon', '--dsw-alias-menu-icon'],
+]) {
+  flatContrast(web[token], '#718bff', 4.5, `web-blue-white on #718bff logo-blue window bar / ${role}`)
+}
 for (const [role, token] of [
   ['primary', '--dsw-alias-label-primary'],
   ['secondary', '--dsw-alias-label-secondary'],
@@ -253,12 +279,13 @@ for (const [role, token] of [
   ['caption', '--dsw-alias-label-caption'],
   ['menu icon', '--dsw-alias-menu-icon'],
 ]) {
-  flatContrast(web[token], '#98aabf', 4.5, `web-blue-white on #98aabf window bar / ${role}`)
-  flatContrast(web[token], '#b8c5d3', 4.5, `web-blue-white on #b8c5d3 sidebar / ${role}`)
+  flatContrast(web[token], '#9db3ff', 4.5, `web-blue-white on #9db3ff deep-blue sidebar / ${role}`)
 }
-flatContrast(web['--dsw-alias-label-primary'], '#a4b8ce', 4.5,
+flatContrast(web['--dsw-alias-brand-text'], '#e8f0ff', 3,
+  'web-blue-white logo-blue wordmark on pale-blue sidebar top (large logo text)')
+flatContrast(web['--dsw-alias-label-primary'], '#7894ff', 4.5,
   'web-blue-white primary text on active sidebar item')
-flatContrast(web['--dsw-alias-label-secondary'], '#a4b8ce', 4.5,
+flatContrast(web['--dsw-alias-label-secondary'], '#7894ff', 4.5,
   'web-blue-white secondary text on active sidebar item')
 
 const fog = tokenTable('platform-fog-blue')

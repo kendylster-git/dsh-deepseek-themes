@@ -90,10 +90,10 @@ entry containing four selectable presets.
 
 - `node scripts/build.mjs` rebuilds the checked-in `client.js`.
 - `node scripts/verify.mjs` passes (149 tokens × 4 themes, contrast, metadata,
-  icon, screenshot list and hygiene). The final candidate runs 100 contrast
+  icon, screenshot list and hygiene). The final candidate runs 99 contrast
   checks, including the brightest gradient tones used by DSH Classic,
   Website Cloud White and Platform Fog Blue, the deeper Cloud chrome and
-  active sidebar fill, the darker Web chrome, and Platform plugin-card text.
+  active sidebar fill, the logo-blue Web chrome and Platform plugin-card text.
 - Live run on DSH 0.3.0-rc.5: selected each preset, reloaded and confirmed the
   saved preset returned; disabled and re-enabled the bundle and confirmed the
   stored non-default preset (Platform Fog Blue) came back; restored native
@@ -124,12 +124,11 @@ entry containing four selectable presets.
 - Workspace-folder pass: DSH's native `folderActive` accent rule is overridden
   to `--dsw-alias-label-tertiary` for all presets by the shared themed
   selector, and `scripts/verify.mjs` asserts that rule exists in `client.js`.
-  A live Windows Desktop capture after install shows the active workspace's
-  folder glyph on the gray Web Blue & White sidebar in the same neutral gray
-  as the inactive workspace folders below it. The same rule uses each
-  preset's own tertiary token (Classic `#B8C8DA`, Cloud `#304D6A`, Web
-  `#2F3E50`, Platform `#B1C6DB`), so no preset has a special accent
-  folder icon for the active workspace.
+  A live Windows Desktop capture after install showed the active workspace's
+  folder glyph in the same neutral color as the inactive folders. The same
+  rule applies in every preset and uses each one's current tertiary token
+  (Classic `#B8C8DA`, Cloud `#304D6A`, Web `#263B64`, Platform `#B1C6DB`),
+  so no preset has a special accent folder icon for the active workspace.
 - Composer-fade pass: in a live active conversation under DSH Classic, the
   lower-left glow now fades through sampled colors `#152F4D` → `#16304C` →
   `#163049` → `#152A43` → `#122439` → `#101D2D` → `#0F151E` toward graphite
@@ -145,9 +144,8 @@ entry containing four selectable presets.
   token contrast is 13.89:1 for `label-primary` on `card-fill` and 10.10:1
   for secondary card copy. Sampled gradient colors include window bar
   `#314F6A`, sidebar `#223D55` → `#162D41` → `#0F1C29`, main glow `#1F354B`,
-  and card `#1C2F42`. On Web Blue & White the live window sampled `#98AABF`
-  for the window bar, `#B8C5D3` for the sidebar and `#FFFFFF` for the canvas;
-  the darker chrome, active items and muted text were checked at 100 tests.
+  and card `#1C2F42`. Web Blue & White was later re-anchored to the Logo Blue
+  family; its final measurements are recorded below.
   The checked-in `platform-fog-blue.png` and `settings-row.png` were refreshed
   from this final build; the Platform gallery image is the live DSH-market
   page cropped to its main content (no personal sidebar). It shows the same
@@ -156,9 +154,20 @@ entry containing four selectable presets.
   frame/caption fill and the same Platform gradient on both layers. Live
   captures on Windows DSH 0.3.0-rc.5 at the original 1282px window: the
   caption-bar and corner-wedge pixels both read `#101721` in DSH Classic,
-  `#aac9ee` in Website Cloud White, `#98aabf` in Web Blue & White, and the
-  Platform Fog Blue rounded corner no longer shows the old `#365a77` bright
-  wedge—it now blends with the `#2b4660` caption-bar fill at that x-position.
+  `#aac9ee` in Website Cloud White, and the Platform Fog Blue rounded corner
+  no longer shows the old `#365a77` bright wedge—it now blends with the
+  `#2b4660` caption-bar fill at that x-position. After the final Web logo-blue
+  retune both its caption bar and corner frame use `#718BFF`.
+- Final Logo Blue pass for Web Blue & White: live captures on DSH 0.3.0-rc.5
+  at the original window size sampled the window bar `#718BFF`, the sidebar
+  ramp `#E2ECFF` near the brand to `#9DB3FF` at the bottom, and the pure white
+  canvas `#FFFFFF`. The in-app DeepSeek wordmark's dominant rendered color is
+  exactly `#4D6BFE`. With the right auxiliary sidebar open it renders
+  `#B9CCFF → #9DB3FF` behind the white tool cards. The caption bar and
+  rounded-corner frame still agree at `#718BFF`. `scripts/verify.mjs` checks
+  the logo-blue brand/button/accent tokens, brand-identity rule, chrome colors
+  and 99 contrast checks including navy text on top bar/sidebar and the
+  larger logo text on pale blue.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.

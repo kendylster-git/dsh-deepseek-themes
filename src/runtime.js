@@ -285,19 +285,26 @@ html[${DST_THEME_ATTR}='website-cloud-white'] [${DST_REGION_ATTR}='rightbar'] {
     linear-gradient(180deg, #b1cfee 0%, #bdd5f1 48%, #c8ddf4 100%);
 }
 
-/* ---- Web Blue & White: a darker slate-gray frame; the window bar is a step
-   deeper than the left and right auxiliary sidebars. The white canvas and blue
-   actions remain unchanged. ---- */
+/* ---- Web Blue & White: the DeepSeek logo-blue family on a white canvas.
+   The window bar is a deeper periwinkle blue, the sidebars fade from pale
+   logo-blue to a richer periwinkle, and the in-app DeepSeek wordmark uses the
+   saturated logo blue directly. ---- */
+html[${DST_THEME_ATTR}='web-blue-white'] [class*='brandIdentity'] {
+  color: #4d6bfe;
+}
 html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='sidebar'] {
-  --dsw-specific-sidebar-fill: #b8c5d3;
-  background-color: #b8c5d3;
+  --dsw-specific-sidebar-fill: transparent;
+  background-color: #9db3ff;
+  background-image: linear-gradient(180deg, #e8f0ff 0%, #d8e5ff 18%, #b9ceff 54%, #9db3ff 100%);
 }
 html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] {
-  background-color: #b8c5d3;
+  background-color: #9db3ff;
+  background-image: linear-gradient(180deg, #bfd1ff 0%, #9db3ff 100%);
 }
 html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-column][data-dockkit-content],
 html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='rightbar'] [data-dockkit-empty] {
-  background-color: #b8c5d3;
+  background-color: #9db3ff;
+  background-image: linear-gradient(180deg, #bfd1ff 0%, #9db3ff 100%);
 }
 
 /* ---- Platform Fog Blue: one dark fog-blue system across canvas and chrome ---- */

@@ -21,7 +21,7 @@ roles. The base table is checked in as `src/base-tokens.json`; presets live in
 | --- | --- | --- |
 | `dsh-classic` | DeepSeek Harness marketing page | The dark hero's deep blue atmosphere (#23466F → #1B3658 → #14283F → #0E131B, with a lighter blue glow at the upper right), the embedded DSH UI's dark graphite surfaces, near-white primary text, cool gray-blue secondary text and DeepSeek Blue (#4d6bfe, #5686fe, #9ac2ff for dark-surface accent text). The static navy-to-graphite gradient covers the main canvas, with a second soft blue-gray glow rising from the lower-left (peak #1D4164, easing through #173452 and #112339 back to graphite). The sidebar has a shorter navy echo; the right dock pane uses the same dark gradient family. |
 | `website-cloud-white` | DeepSeek home page | Its pale blue cloud gradients (white, #FDFEFF, #D2DFF1 and #B7C7E5, built from layered #A0C3F0/#92BBF1 radial washes), deep navy ink and the bright blue call to action. The main canvas keeps a bright white centre with blue cloud banks at the upper corners and a cool lower wash. Non-main chrome is deliberately deeper: window bar `#AAC9EE`; sidebar `#AAC9EE → #B8D2F0 → #C5DBF4` with a lighter top mist; right auxiliary sidebar `#B1CFEE → #BDD5F1 → #C8DDF4`. Sidebar active rows use `#96B9E5`. |
-| `web-blue-white` | DeepSeek Web login and API docs | Pure white canvas, neutral separators, original blue action pill (#3964FE, #4D6BFE), dark neutral ink. Flatter than Cloud White: no main-canvas gradient. Its window bar is the darker slate `#98AABF`; the left and right auxiliary sidebars use the deeper cool gray-blue `#B8C5D3` with active rows `#A4B8CE`. Muted text/icons were darkened for contrast on that chrome. White canvas and blue actions are unchanged. |
+| `web-blue-white` | DeepSeek Web / DeepSeek Logo Blue | Pure white canvas with deep navy text `#0F1B40` and blue-tinted white secondary surfaces. The whole exterior uses the DeepSeek Logo Blue family rather than neutral gray: the window bar is `#718BFF`, the left sidebar fades `#E8F0FF → #D8E5FF → #B9CEFF → #9DB3FF`, the right auxiliary sidebar runs `#BFD1FF → #9DB3FF`, and active sidebar rows are `#7894FF`. Brand/logo/button/accent tokens use `#4D6BFE`; readable text links use the deeper same-hue `#3451E8`. The in-app DeepSeek brand identity is recolored to `#4D6BFE` on the pale-blue top of the sidebar. |
 | `platform-fog-blue` | DeepSeek Open Platform landing/login | The steel-blue fog and charcoal atmosphere of the platform's public identity, rebuilt as **one dark fog-blue system**. The window bar runs `#314F6B → #263F56 → #152B3E → #0E1620`; the sidebar runs `#2D4E6A → #223D55 → #162D41 → #101E2D → #0C1620`; the right auxiliary bar uses `#294861 → #1C354B → #101E2C`. The main canvas carries soft fog light: a steel-blue radial glow peaking near `#1F354B` over a blue-slate `#0E1620` ground. Cards `#18293A`, blue-slate layers and bright sky-blue accents complete the same palette in every panel. |
 
 The four names are labels for this plugin; they are not DeepSeek product or
@@ -45,10 +45,13 @@ muted-text tokens were tuned against the strongest gradient tones, and
 verification checks those stress colors plus the Cloud chrome, the darker Web
 chrome and active sidebar fill, and the Platform fog surfaces and cards.
 
-For Web Blue & White, `--dsw-specific-sidebar-fill` is the window-bar color
-`#98AABF` at the document root. A scoped sidebar rule overrides the inherited
-token and background to `#B8C5D3`; the right auxiliary pane hosts receive the
-same solid slate gray directly. Its main canvas stays pure white.
+For Web Blue & White, `--dsw-specific-sidebar-fill` is the logo-blue-family
+window-bar color `#718BFF` at the document root. A scoped sidebar rule makes
+the inherited token transparent and paints the pale-to-deep logo-blue gradient
+itself; the right auxiliary pane hosts receive their matching blue gradient
+directly. Its main canvas stays pure white, while buttons, links, selection
+and the in-app brand identity use the DeepSeek Logo Blue family (`#4D6BFE`,
+with `#3451E8` for link text on white).
 
 ### DSH Classic composer fade
 
