@@ -64,12 +64,21 @@ follows [Semantic Versioning](https://semver.org/).
   palette drifted toward neutral gray. Brand text, buttons, links, selection
   and accent roles now use logo blue (`#4D6BFE`, with link text `#3451E8`),
   and the in-app DeepSeek brand identity is explicitly recolored to
-  `#4D6BFE`. The exterior is blue-white rather than gray-white: window bar
-  `#718BFF`, sidebar gradient `#E8F0FF → #D8E5FF → #B9CEFF → #9DB3FF`
+  `#4D6BFE`. The exterior is blue-white rather than gray-white: the initial
+  exterior pass used window bar `#718BFF` (tightened below), sidebar gradient
+  `#E8F0FF → #D8E5FF → #B9CEFF → #9DB3FF`
   (active row `#7894FF`), and matching blue rightbar gradient. Main surfaces
   stay white with subtle blue-white secondary tints and deep navy text.
   Verification now runs 99 contrast checks including the new logo-blue
   chrome, active row, links and brand text.
+- Tried the exact brand blue on the Web Blue & White top bar: the caption bar
+  is now strictly `#4D6BFE`, not a lighter tint. Its application/edit labels,
+  hover/focus states and native minimize/maximize/close symbols are white;
+  hover darkens the logo blue instead of washing it out. The sidebar, main
+  canvas and other three presets are unchanged. White on `#4D6BFE` is 4.33:1,
+  so the verification records the UI-chrome threshold transparently and the
+  change was checked live on DSH 0.3.0-rc.5, including switching to Classic
+  and back to confirm the white symbols and logo-blue bar restore correctly.
 - Zero-dependency build and verification scripts.
 
 ### Verified

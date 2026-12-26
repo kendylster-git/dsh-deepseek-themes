@@ -224,10 +224,11 @@ window.__ModuleLoader__.load({
 
     /*
      * 3. Web Blue & White — the DeepSeek logo-blue family on a white canvas.
-     *    Brand blue #4D6BFE is used for the logo, buttons and accents; chrome uses
-     *    periwinkle-blue tints (window bar #718BFF, sidebar gradient from a pale
-     *    blue-white to #9DB3FF), while the main surfaces stay white or blue-white.
-     *    Text is deep navy rather than neutral gray so it sits naturally on blue.
+     *    Brand blue #4D6BFE is used for the logo, buttons, accents and the whole
+     *    top caption bar (with white menu text/window symbols). The sidebars use
+     *    periwinkle-blue tints, fading from a pale blue-white to #9DB3FF, while
+     *    main surfaces stay white or blue-white. Text is deep navy rather than
+     *    neutral gray so it sits naturally on the lighter blue surfaces.
      */
     const WEB_BLUE_WHITE_OVERRIDES = {
       '--dsw-alias-bg-base': '#ffffff',
@@ -295,7 +296,7 @@ window.__ModuleLoader__.load({
       '--dsw-alias-state-business-tertiary': '#e4ebff',
       '--dsw-alias-turn-trigger-bg': '#f0f5ff',
       '--dsw-alias-turn-trigger-bg-hover': 'rgba(77, 107, 254, 0.10)',
-      '--dsw-specific-sidebar-fill': '#718bff',
+      '--dsw-specific-sidebar-fill': '#4d6bfe',
       '--dsw-specific-sidebar-nav-item-active': '#7894ff',
       '--dsw-specific-sidebar-nav-item-active-accent': '#4d6bfe',
       '--dsw-specific-sidebar-right-flash': '#4d6bfe',
@@ -447,7 +448,7 @@ window.__ModuleLoader__.load({
         colorScheme: 'light',
         base: 'light',
         preview: {
-          background: 'linear-gradient(135deg, #718bff 0%, #a9beff 30%, #eef4ff 54%, #ffffff 100%)',
+          background: 'linear-gradient(135deg, #4d6bfe 0%, #718bff 12%, #a9beff 30%, #eef4ff 54%, #ffffff 100%)',
           accent: '#4d6bfe',
           ink: '#0f1b40',
         },
@@ -856,11 +857,22 @@ window.__ModuleLoader__.load({
     }
 
     /* ---- Web Blue & White: the DeepSeek logo-blue family on a white canvas.
-       The window bar is a deeper periwinkle blue, the sidebars fade from pale
-       logo-blue to a richer periwinkle, and the in-app DeepSeek wordmark uses the
-       saturated logo blue directly. ---- */
+       The top caption bar is exactly logo blue #4D6BFE. DSH's Windows menu lives
+       in a [data-windows-menu] shadow host and its native caption symbols follow
+       the hidden --dsw-specific-sidebar-fill probe, so both are switched to white
+       for that bar. The sidebars fade from pale logo-blue to a richer periwinkle,
+       and the in-app DeepSeek wordmark uses saturated logo blue directly. ---- */
     html[${DST_THEME_ATTR}='web-blue-white'] [class*='brandIdentity'] {
       color: #4d6bfe;
+    }
+    html[${DST_THEME_ATTR}='web-blue-white'] [data-windows-menu] {
+      --dsw-alias-label-primary: #ffffff;
+      --dsw-alias-label-secondary: #ffffff;
+      --dsw-alias-interactive-bg-hover: rgba(8, 20, 84, 0.24);
+      --dsw-alias-state-business-primary: #ffffff;
+    }
+    html[${DST_THEME_ATTR}='web-blue-white'] body > span[style*='--dsw-specific-sidebar-fill'] {
+      color: #ffffff !important;
     }
     html[${DST_THEME_ATTR}='web-blue-white'] [${DST_REGION_ATTR}='sidebar'] {
       --dsw-specific-sidebar-fill: transparent;

@@ -160,18 +160,29 @@ entry containing four selectable presets.
   caption-bar and corner-wedge pixels both read `#101721` in DSH Classic,
   `#aac9ee` in Website Cloud White, and the Platform Fog Blue rounded corner
   no longer shows the old `#365a77` bright wedge—it now blends with the
-  `#2b4660` caption-bar fill at that x-position. After the final Web logo-blue
-  retune both its caption bar and corner frame use `#718BFF`.
-- Final Logo Blue pass for Web Blue & White: live captures on DSH 0.3.0-rc.5
-  at the original window size sampled the window bar `#718BFF`, the sidebar
+  `#2b4660` caption-bar fill at that x-position. After the Web logo-blue retune
+  its caption bar and corner frame used `#718BFF`; the final topbar pass below
+  tightens both to exact `#4D6BFE`.
+- Logo Blue exterior pass for Web Blue & White: live captures on DSH 0.3.0-rc.5
+  at the original window size sampled the then-current window bar `#718BFF`, the sidebar
   ramp `#E2ECFF` near the brand to `#9DB3FF` at the bottom, and the pure white
   canvas `#FFFFFF`. The in-app DeepSeek wordmark's dominant rendered color is
   exactly `#4D6BFE`. With the right auxiliary sidebar open it renders
-  `#B9CCFF → #9DB3FF` behind the white tool cards. The caption bar and
-  rounded-corner frame still agree at `#718BFF`. `scripts/verify.mjs` checks
-  the logo-blue brand/button/accent tokens, brand-identity rule, chrome colors
-  and 99 contrast checks including navy text on top bar/sidebar and the
-  larger logo text on pale blue.
+  `#B9CCFF → #9DB3FF` behind the white tool cards. At that stage caption and
+  rounded-corner frame agreed at `#718BFF`.
+- Final exact-logo-blue topbar pass: the Web Blue & White
+  `--dsw-specific-sidebar-fill` is now exactly `#4D6BFE`, so the whole top
+  caption bar and rounded-corner frame sample `#4D6BFE` (RGB 77,107,254) in
+  the live window. The 14px application/edit labels and all three native
+  window symbols are white. Rolling from Web to DSH Classic restored the
+  Classic `#101721` bar with light symbols; switching back restored the exact
+  logo-blue bar and white symbols. The main canvas stayed `#FFFFFF` and the
+  sidebars stayed their blue gradients. `scripts/verify.mjs` checks the
+  logo-blue brand/button/accent tokens, the topbar token, the shadow-host
+  white menu/hover/focus variables, the hidden native-symbol probe override,
+  brand identity and chrome colors. Its 99 checks include the white chrome on
+  `#4D6BFE` at 4.33:1, recorded at the large/UI-chrome threshold of 3:1
+  because it is slightly below the 4.5:1 normal-text AA line.
 - `pnpm pack` produced `dist/dsh-deepseek-themes-1.0.0.tgz`; its file list
   includes the browser artifact, host entry, patch, locales, icon, screenshots,
   README files, license, docs, sources and build/verification scripts.

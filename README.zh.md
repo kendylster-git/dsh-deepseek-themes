@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | **DSH 经典** | [deepseek.com/harness](https://www.deepseek.com/harness/) | 主画布上方是明显的深蓝到石墨渐变，左下角另有一片向上的蓝灰柔光，并在正在对话的输入栏后缓慢渐隐到暗底；石墨色面板与气泡、近白文字、DeepSeek 蓝操作色。 |
 | **官网云白** | [deepseek.com](https://www.deepseek.com/) | 主画布保留白到淡蓝的层叠云雾渐变；顶部窗口栏和左侧栏加深为雾蓝（#AAC9EE → #C5DBF4），右侧辅助栏为（#B1CFEE → #C8DDF4）；深海军蓝文字与蓝色操作色。 |
-| **网页版蓝白** | [chat.deepseek.com](https://chat.deepseek.com/) · [API 文档](https://api-docs.deepseek.com/zh-cn/) | 纯白主区配 DeepSeek Logo 蓝（#4D6BFE）的品牌字样、按钮与强调色，深海军蓝文字；外框同属 Logo 蓝系：顶部窗口栏 #718BFF，侧栏 #E8F0FF → #9DB3FF 渐变（选中项 #7894FF）。 |
+| **网页版蓝白** | [chat.deepseek.com](https://chat.deepseek.com/) · [API 文档](https://api-docs.deepseek.com/zh-cn/) | 纯白主区配 DeepSeek Logo 蓝（#4D6BFE）的品牌字样、按钮与强调色，深海军蓝文字；顶部「应用／编辑」栏严格使用 #4D6BFE，配白色文字与窗口按钮；侧栏 #E8F0FF → #9DB3FF 渐变（选中项 #7894FF）。 |
 | **开放平台雾蓝** | [platform.deepseek.com](https://platform.deepseek.com/) | 统一的深雾蓝方案：顶部窗口栏与侧栏是钢蓝到炭黑的雾光渐变，主画布是带柔和雾蓝光的蓝灰底（#1F354B → #0E1620），卡片同样用深蓝灰，配冰蓝文字与天蓝强调色。 |
 
 每套预设都改**整个界面**：聊天正文、消息气泡、输入框、工具卡、代码块、Markdown、菜单和弹层都会跟随，而不只是外框。配色按可读的明暗搭配选取；文字、图标、控件和状态色仍然走 DSH 原生的语义 token。
@@ -37,7 +37,7 @@
 | --- | --- |
 | ![官网云白顶部栏与左侧栏](assets/screenshots/cloud-chrome.png) | ![官网云白右侧辅助栏](assets/screenshots/cloud-rightbar.png) |
 
-细节图：**网页版蓝白**的 Logo 蓝系顶部窗口栏与蓝色渐变侧栏（只保留通用导航，没有工作区和会话内容）：
+细节图：**网页版蓝白**的顶部窗口栏现已严格使用 DeepSeek Logo 蓝 `#4D6BFE`，配白色「应用／编辑」文字与窗口按钮；下方是蓝色渐变侧栏（只保留通用导航，没有工作区和会话内容）：
 ![网页版蓝白顶部栏与侧栏细节](assets/screenshots/web-sidebar.png)
 
 ## 安装

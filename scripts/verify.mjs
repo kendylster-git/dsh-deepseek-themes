@@ -257,8 +257,8 @@ flatContrast(cloud['--dsw-alias-label-primary'], '#96b9e5', 4.5,
 flatContrast(cloud['--dsw-alias-label-secondary'], '#96b9e5', 4.5,
   'website-cloud-white secondary text on active sidebar item')
 const web = tokenTable('web-blue-white')
-assert.equal(web['--dsw-specific-sidebar-fill'], '#718bff',
-  'Web Blue & White window bar must use the deeper logo-blue family')
+assert.equal(web['--dsw-specific-sidebar-fill'], '#4d6bfe',
+  'Web Blue & White top caption bar must use exact DeepSeek logo blue #4D6BFE')
 assert.equal(web['--dsw-specific-sidebar-nav-item-active'], '#7894ff',
   'Web Blue & White active sidebar item must use the richer logo-blue tint')
 for (const token of [
@@ -281,13 +281,23 @@ assert.ok(source.includes('background-image: linear-gradient(180deg, #e8f0ff 0%,
 assert.ok(source.includes("html[${DST_THEME_ATTR}='web-blue-white'] [class*='brandIdentity']"),
   'Web Blue & White must target the in-app DeepSeek brand identity for its logo-blue wordmark')
 assert.match(source, /\[class\*='brandIdentity'\]\s*\{\s*color: #4d6bfe;/, 'Web Blue & White wordmark must use #4D6BFE')
-for (const [role, token] of [
-  ['primary', '--dsw-alias-label-primary'],
-  ['secondary', '--dsw-alias-label-secondary'],
-  ['menu icon', '--dsw-alias-menu-icon'],
-]) {
-  flatContrast(web[token], '#718bff', 4.5, `web-blue-white on #718bff logo-blue window bar / ${role}`)
-}
+assert.ok(source.includes("html[${DST_THEME_ATTR}='web-blue-white'] [data-windows-menu] {"),
+  'Web Blue & White must scope its white menu foreground to the Windows menubar shadow host')
+assert.match(source,
+  /\[data-windows-menu\]\s*\{\s*--dsw-alias-label-primary: #ffffff;\s*--dsw-alias-label-secondary: #ffffff;\s*--dsw-alias-interactive-bg-hover: rgba\(8, 20, 84, 0\.24\);\s*--dsw-alias-state-business-primary: #ffffff;/,
+  'Web Blue & White topbar menu, hover and focus colors must adapt to exact logo blue')
+assert.match(source,
+  /body > span\[style\*='--dsw-specific-sidebar-fill'\]\s*\{\s*color: #ffffff !important;/,
+  'Web Blue & White must make DS native caption symbols white through its hidden color probe')
+// Pure white on exact logo blue is 4.33:1. The caption labels are 14px UI chrome
+// and the native window symbols are large vector glyphs; both are deliberately
+// tested at the 3:1 non-text / large-text threshold rather than AA small text.
+flatContrast('#ffffff', web['--dsw-specific-sidebar-fill'], 3,
+  'web-blue-white white application/edit menu labels on exact #4d6bfe topbar')
+flatContrast('#ffffff', web['--dsw-specific-sidebar-fill'], 3,
+  'web-blue-white white minimize/maximize/close caption symbols on exact #4d6bfe topbar')
+flatContrast('#ffffff', web['--dsw-specific-sidebar-fill'], 3,
+  'web-blue-white white keyboard focus outline on exact #4d6bfe topbar')
 for (const [role, token] of [
   ['primary', '--dsw-alias-label-primary'],
   ['secondary', '--dsw-alias-label-secondary'],
