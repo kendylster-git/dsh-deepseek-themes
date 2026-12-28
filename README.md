@@ -92,10 +92,14 @@ under the single key `dsh.deepseek-themes.v1`. A first run defaults to
 
 ## Compatibility
 
-- Declared DSH range: `>=0.3.0-rc.5 <0.4.0-0`.
-- Verified in this release: **DSH 0.3.0-rc.5**, Windows Desktop, including
-  switch/native restore, a right-sidebar pass for Platform Fog Blue, and
-  persistence after a page reload.
+- Declared DSH range: `>=0.3.0-rc.5 <0.5.0-0`.
+- Verified in this release: **DSH 0.3.0-rc.5** and **DSH 0.4.0-rc.1**,
+  Windows Desktop. On 0.4.0-rc.1 all four presets render, native restore
+  works, the left/right chrome gradients and exact `#4D6BFE` Web top bar
+  with its original navy foreground remain intact, and Web Blue & White
+  persists after a renderer reload. The 0.4 theme package adds only macOS
+  vibrancy-specific sidebar tokens; every token used on Windows remains
+  available.
 - The theme layer uses DSH's public theme registration service and the
   `settings.general.item` slot. The atmospheric presets mark DSH's native
   frame / main / sidebar containers with private `data-dsh-dst-*` attributes

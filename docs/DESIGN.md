@@ -155,6 +155,8 @@ the custom themes and restore the native preference.
 
 The cost of a color-only theme is that a future DSH release could rename
 tokens or change the native layout markers used by the atmospheric presets. The
-manifest therefore declares a narrow `0.3.0-rc.5..<0.4.0-0` range and the
-decoration / marker use is isolated so token colors keep working even if a
-gradient cannot attach.
+manifest declares `>=0.3.0-rc.5 <0.5.0-0`: both 0.3.0-rc.5 and 0.4.0-rc.1 were
+exercised on Windows Desktop, and the decoration / marker use is isolated so
+token colors keep working even if a gradient cannot attach. The DSH 0.4 theme
+package still provides every token used here; its nine new sidebar-glass
+tokens are scoped to macOS vibrancy, outside the validated Windows surface.

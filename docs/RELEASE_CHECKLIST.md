@@ -1,7 +1,7 @@
 # Release checklist — before official publication
 
-This checkout has been installed from its local directory and exercised in
-DSH 0.3.0-rc.5 on Windows Desktop. The public GitHub repository is live at
+This checkout has been installed from its local tarball and exercised in
+DSH 0.3.0-rc.5 and 0.4.0-rc.1 on Windows Desktop. The public GitHub repository is live at
 <https://github.com/kendylster-git/dsh-deepseek-themes> on branch `main` with
 the `dsh-plugin` topic. The npm package and DSH-market catalog entry have not
 been published yet.
@@ -197,3 +197,24 @@ entry containing four selectable presets.
   submission draft is `docs/submission/kendylster-git__dsh-deepseek-themes.yml`.
   Verification asserts the owner metadata and that the old `OWNER`
   placeholders are gone. No npm publication or catalog PR has been created.
+- DSH 0.4.0-rc.1 compatibility pass (2026-12-28): the upgrade originally
+  rejected `dsh-deepseek-themes@1.0.0` with `incompatible-version` because
+  both `engines.dsh` and `dsh.compatibility.dsh` ended at `<0.4.0-0`.
+  Widening both to `>=0.3.0-rc.5 <0.5.0-0`, rebuilding and reinstalling let
+  the unchanged browser bundle load successfully. Live on Windows Desktop
+  0.4.0-rc.1: all four presets rendered and reported their selection;
+  Website Cloud White was the persisted active preset on first load;
+  DSH Classic rendered its navy-graphite atmosphere; Web Blue & White
+  rendered a pure white canvas, blue sidebar gradient and exact topbar RGB
+  77,107,254 (`#4D6BFE`), menu-label pixels RGB 23,38,74 (`#17264A`) and
+  window-control pixels RGB 15,27,64 (`#0F1B40`); Platform Fog Blue rendered
+  its deep fog-blue surface, and both Web and Platform gradients painted the
+  right auxiliary sidebar. The plugin's native-restore action returned to
+  DSH's light native appearance (all four selections false). Selecting Web
+  again and reloading the renderer preserved Web with its exact logo-blue
+  topbar and white canvas. The upgraded theme package still provides every
+  one of the 149 baseline variable names; its nine new sidebar-glass
+  variables are scoped under `html[data-platform='darwin']` only, so no
+  Windows token was removed or newly required. The user's newly installed
+  `@xrn1997/dsh-session-delete@0.24.3` loaded alongside it and exposed the
+  recycle-bin navigation entry.

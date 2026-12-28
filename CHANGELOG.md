@@ -88,11 +88,18 @@ follows [Semantic Versioning](https://semver.org/).
   confirm both foreground colors and the unchanged logo-blue bar. The
   tradeoff is documented honestly: 3.43:1 for labels and 3.88:1 for native
   symbols on this background, below AA normal-text contrast.
+- Restored compatibility with DSH `0.4.0-rc.1`. The theme code was stopped
+  only by its stale manifest ceiling (`<0.4.0-0`), so `engines.dsh` and
+  `dsh.compatibility.dsh` now declare `>=0.3.0-rc.5 <0.5.0-0`. Live checks on
+  0.4.0-rc.1 covered all four presets, the Platform and Web right auxiliary
+  sidebars, native restore, and persistence after reload. DSH 0.4 still
+  defines every base token used on Windows; its nine new sidebar-glass
+  variables are macOS-vibrancy-only.
 - Zero-dependency build and verification scripts.
 
 ### Verified
 
-- DeepSeek Harness `0.3.0-rc.5`, Windows Desktop.
+- DeepSeek Harness `0.3.0-rc.5` and `0.4.0-rc.1`, Windows Desktop.
 - All four presets, native restore through both the plugin row and DSH's
   built-in appearance controls, a right-sidebar pass for Platform Fog Blue,
   preference persistence after a page reload, and disable → re-enable
